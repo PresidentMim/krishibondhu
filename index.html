@@ -4,155 +4,190 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>কৃষিবন্ধু KrishiBondhu — ফসলের ন্যায্য দাম, সঠিক সময়ে বিক্রি</title>
-<meta name="description" content="KrishiBondhu: AI-powered crop price prediction & direct market linkage for small farmers in Bangladesh. Adaptics Open Innovation Hackathon — Round 2 prototype by Mahfuzur Rahman Mim, ULAB.">
+<meta name="description" content="KrishiBondhu: AI-powered crop price prediction & direct market linkage for small farmers in Bangladesh. Adaptics Open Innovation Hackathon — Top 30 Finalist prototype by Mahfuzur Rahman Mim, ULAB.">
 <style>
   :root{
-    --green-900:#14532d; --green-800:#166534; --green-700:#15803d; --green-600:#16a34a;
-    --green-100:#dcfce7; --green-50:#f0fdf4; --lime:#84cc16; --amber:#f59e0b; --amber-50:#fffbeb;
-    --ink:#1a2e1d; --muted:#5b6b5e; --card:#ffffff; --bg:#f4f8f0; --border:#dce8d5;
-    --red:#dc2626; --shadow:0 10px 30px rgba(20,83,45,.12); --radius:18px;
+    --green-950:#082a1a; --green-900:#0c3b24; --green-800:#11532f; --green-700:#176b3c;
+    --green-100:#e2efe4; --green-50:#f0f5ee;
+    --cream:#f7f4ec; --paper:#fffdf8; --gold:#c98a1b; --gold-soft:#f3e5c8;
+    --ink:#1c2a20; --muted:#5f6f62; --border:#e2dccb; --border-soft:#ebe5d4;
+    --red:#b3261e; --radius:16px;
+    --shadow:0 1px 2px rgba(12,59,36,.05),0 10px 30px -18px rgba(12,59,36,.28);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-    background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+    background:var(--cream);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
   .en{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
   a{color:var(--green-700)}
+  .ic{width:1.15em;height:1.15em;flex:none;vertical-align:-.22em}
   /* ---------- Header ---------- */
-  header{background:linear-gradient(135deg,var(--green-900) 0%,var(--green-700) 55%,#22c55e 130%);
-    color:#fff;padding:22px 16px 64px;position:relative;overflow:hidden}
-  header::after{content:"🌾";position:absolute;right:-18px;top:-26px;font-size:170px;opacity:.14;transform:rotate(18deg);pointer-events:none}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 16px;position:relative;z-index:1}
-  .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-  .logo{display:flex;align-items:center;gap:12px}
-  .logo-badge{width:52px;height:52px;border-radius:15px;background:rgba(255,255,255,.16);
-    border:1.5px solid rgba(255,255,255,.35);display:grid;place-items:center;font-size:28px;flex:none}
-  .logo h1{font-size:28px;line-height:1.1;letter-spacing:.2px}
-  .logo h1 .en{font-size:15px;font-weight:600;opacity:.85;display:block;letter-spacing:2.5px;text-transform:uppercase}
-  .badge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;
-    padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
-  .hero{margin-top:34px;max-width:760px}
-  .hero h2{font-size:clamp(28px,5.4vw,44px);line-height:1.22;font-weight:800}
-  .hero h2 .hl{color:#fde68a}
-  .hero p{margin-top:12px;font-size:clamp(15px,2.4vw,18px);opacity:.94}
-  .hero .en-sub{font-size:14px;opacity:.8;margin-top:6px}
-  .stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-  .stat{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:10px 16px;min-width:118px}
-  .stat b{font-size:20px;display:block;line-height:1.15}
-  .stat span{font-size:12.5px;opacity:.88}
+  header{background:var(--green-900);color:#f4f1e6;padding:26px 16px 72px;position:relative;overflow:hidden}
+  header::before{content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(244,241,230,.13) 1px,transparent 1.6px);
+    background-size:26px 26px;background-position:calc(100% - 40px) 30px;
+    -webkit-mask-image:linear-gradient(115deg,transparent 55%,#000 92%);
+            mask-image:linear-gradient(115deg,transparent 55%,#000 92%)}
+  header::after{content:"";position:absolute;right:-140px;bottom:-220px;width:420px;height:420px;border-radius:50%;
+    border:1px solid rgba(201,138,27,.35);box-shadow:0 0 0 46px rgba(201,138,27,.05),0 0 0 96px rgba(201,138,27,.04)}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 16px;position:relative;z-index:1}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:13px}
+  .logo-badge{width:50px;height:50px;border-radius:13px;background:var(--green-800);
+    border:1px solid rgba(244,241,230,.28);display:grid;place-items:center;color:#bfe3c6;flex:none}
+  .logo-badge .ic{width:27px;height:27px}
+  .logo h1{font-size:27px;line-height:1.12;font-weight:800;letter-spacing:.2px}
+  .logo h1 .en{font-size:12.5px;font-weight:600;opacity:.72;display:block;letter-spacing:3.2px;text-transform:uppercase;margin-top:2px}
+  .top-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .badge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(201,138,27,.65);
+    color:#f0d9a8;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+  .badge .ic{color:var(--gold)}
+  .lang-toggle{display:inline-flex;border:1px solid rgba(244,241,230,.35);border-radius:999px;padding:3px;gap:2px}
+  .lang-toggle button{border:none;background:transparent;color:#dfe8dc;font-family:inherit;font-size:13.5px;
+    font-weight:700;padding:5px 14px;border-radius:999px;cursor:pointer;transition:.15s}
+  .lang-toggle button.active{background:var(--cream);color:var(--green-900)}
+  .hero{margin-top:44px;max-width:740px}
+  .hero .eyebrow{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;
+    letter-spacing:2.4px;text-transform:uppercase;color:#cdb271;margin-bottom:14px}
+  .hero .eyebrow::before{content:"";width:34px;height:2px;background:var(--gold)}
+  .hero h2{font-size:clamp(30px,5.4vw,46px);line-height:1.24;font-weight:800;letter-spacing:-.2px}
+  .hero h2 .hl{color:#eec27a}
+  .hero p{margin-top:14px;font-size:clamp(15px,2.4vw,17.5px);color:#e6e2d2;max-width:640px}
+  .hero .en-sub{font-size:13.5px;color:#b9c8b6;margin-top:8px;letter-spacing:.2px}
+  .stats{display:flex;gap:0;flex-wrap:wrap;margin-top:30px;border-top:1px solid rgba(244,241,230,.2);max-width:680px}
+  .stat{padding:16px 26px 2px 0;margin-right:26px}
+  .stat b{font-size:25px;display:block;line-height:1.15;font-weight:800;color:#fff}
+  .stat span{font-size:12.5px;color:#c3d2c0}
+  .stat span .en{opacity:.75}
   /* ---------- Layout / cards ---------- */
-  main{margin-top:-42px;padding-bottom:8px;position:relative;z-index:2}
-  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
-    box-shadow:var(--shadow);padding:22px;margin-bottom:20px}
-  .card h3{font-size:21px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-  .card h3 .en{font-size:12.5px;color:var(--muted);font-weight:600;letter-spacing:1.4px;text-transform:uppercase}
-  .card .sub{color:var(--muted);font-size:14.5px;margin:5px 0 16px}
+  main{margin-top:-44px;padding-bottom:10px;position:relative;z-index:2}
+  .card{background:var(--paper);border:1px solid var(--border);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:26px;margin-bottom:20px}
+  .card h3{font-size:20px;font-weight:800;display:flex;align-items:center;gap:11px;flex-wrap:wrap;letter-spacing:-.1px}
+  .card h3 .h-ic{width:36px;height:36px;border-radius:10px;background:var(--green-100);color:var(--green-800);
+    display:grid;place-items:center;flex:none}
+  .card h3 .h-ic .ic{width:19px;height:19px}
+  .card h3 .en{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:1.8px;text-transform:uppercase}
+  .card .sub{color:var(--muted);font-size:14.5px;margin:8px 0 18px}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
   @media(max-width:820px){.grid2{grid-template-columns:1fr}}
-  label.flabel{display:block;font-weight:700;font-size:15px;margin:16px 0 8px}
-  label.flabel .en{color:var(--muted);font-weight:500;font-size:12.5px}
+  label.flabel{display:block;font-weight:700;font-size:14.5px;margin:18px 0 8px}
+  label.flabel .en{color:var(--muted);font-weight:500;font-size:12px}
   label.flabel:first-of-type{margin-top:2px}
   /* crop picker */
   .crops{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
   @media(max-width:520px){.crops{grid-template-columns:repeat(2,1fr)}}
-  .crop-btn{border:2px solid var(--border);background:var(--green-50);border-radius:14px;padding:13px 8px 10px;
+  .crop-btn{border:1.5px solid var(--border);background:#fff;border-radius:13px;padding:15px 8px 12px;
     cursor:pointer;text-align:center;font-family:inherit;transition:.15s;color:var(--ink)}
-  .crop-btn .emo{font-size:30px;display:block;line-height:1.15}
-  .crop-btn .bn{font-weight:700;font-size:16px;display:block}
-  .crop-btn .en{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px}
-  .crop-btn:hover{border-color:var(--green-600);transform:translateY(-1px)}
-  .crop-btn.active{border-color:var(--green-700);background:var(--green-100);box-shadow:0 4px 14px rgba(21,128,61,.18)}
-  select,input[type="date"],input[type="number"],input[type="tel"]{width:100%;padding:12px 14px;font-size:16px;
-    border:1.5px solid var(--border);border-radius:12px;background:#fff;color:var(--ink);font-family:inherit}
-  select:focus,input:focus{outline:2px solid var(--green-600);outline-offset:1px;border-color:var(--green-600)}
+  .crop-btn .emo{display:grid;place-items:center;color:var(--green-700);margin-bottom:5px}
+  .crop-btn .emo .ic{width:30px;height:30px}
+  .crop-btn .bn{font-weight:700;font-size:16px;display:block;line-height:1.3}
+  .crop-btn .en{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:1.2px}
+  .crop-btn:hover{border-color:var(--green-700)}
+  .crop-btn.active{border-color:var(--green-800);background:var(--green-50);box-shadow:inset 0 0 0 1px var(--green-800)}
+  select,input[type="date"],input[type="number"],input[type="tel"]{width:100%;padding:11px 13px;font-size:16px;
+    border:1.5px solid var(--border);border-radius:11px;background:#fff;color:var(--ink);font-family:inherit}
+  select:focus,input:focus{outline:2px solid var(--green-700);outline-offset:1px;border-color:var(--green-700)}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   @media(max-width:520px){.row2{grid-template-columns:1fr}}
   .unit-note{font-size:12.5px;color:var(--muted);margin-top:5px}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:none;cursor:pointer;
-    font-family:inherit;font-weight:700;border-radius:13px;transition:.15s;text-decoration:none}
-  .btn-primary{background:linear-gradient(135deg,var(--green-700),var(--green-600));color:#fff;
-    font-size:18px;padding:15px 22px;width:100%;margin-top:20px;box-shadow:0 8px 20px rgba(21,128,61,.3)}
-  .btn-primary:hover{filter:brightness(1.07);transform:translateY(-1px)}
-  .btn-voice{background:var(--amber-50);border:1.5px dashed var(--amber);color:#92400e;
-    font-size:15px;padding:11px 16px;width:100%;margin-top:12px}
-  .btn-voice:hover{background:#fef3c7}
-  .btn-voice.listening{background:#fee2e2;border-color:var(--red);color:var(--red)}
+    font-family:inherit;font-weight:700;border-radius:12px;transition:.15s;text-decoration:none}
+  .btn .ic{width:1.25em;height:1.25em}
+  .btn-primary{background:var(--green-800);color:#fff;font-size:17.5px;padding:15px 22px;width:100%;margin-top:22px}
+  .btn-primary:hover{background:var(--green-700)}
+  .btn-voice{background:#fff;border:1.5px dashed #cbb26a;color:#7a5a10;font-size:15px;padding:11px 16px;width:100%;margin-top:11px}
+  .btn-voice:hover{background:#fbf5e3}
+  .btn-voice.listening{background:#fbeae8;border-color:var(--red);color:var(--red)}
+  .btn-voice .rec-dot{width:10px;height:10px;border-radius:50%;background:var(--red);flex:none}
   /* ---------- Results ---------- */
   #results{display:none}
   #results.show{display:block;animation:fadeUp .45s ease}
-  @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
   .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
   @media(max-width:820px){.kpis{grid-template-columns:repeat(2,1fr)}}
-  .kpi{border-radius:15px;padding:15px 14px;border:1.5px solid var(--border);background:var(--green-50)}
-  .kpi.best{background:linear-gradient(135deg,var(--green-800),var(--green-600));color:#fff;border-color:transparent}
-  .kpi .k-label{font-size:13px;font-weight:600;opacity:.85}
-  .kpi .k-label .en{font-size:10.5px;text-transform:uppercase;letter-spacing:.8px;display:block;opacity:.75}
-  .kpi .k-value{font-size:clamp(20px,3.4vw,27px);font-weight:800;line-height:1.2;margin-top:3px}
-  .kpi .k-note{font-size:12.5px;opacity:.85}
-  .gain-up{color:var(--green-700)} .kpi.best .gain-up{color:#fde68a}
-  .chart-box{background:#fbfef9;border:1.5px solid var(--border);border-radius:15px;padding:14px 10px 6px}
+  .kpi{border-radius:13px;padding:15px 15px 13px;border:1.5px solid var(--border-soft);background:#fff}
+  .kpi.best{background:var(--green-900);color:#f4f1e6;border-color:var(--green-900)}
+  .kpi .k-label{font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px}
+  .kpi.best .k-label{color:#eec27a}
+  .kpi .k-label .en{font-size:10px;text-transform:uppercase;letter-spacing:1.1px;opacity:.7;font-weight:600}
+  .kpi .k-value{font-size:clamp(20px,3.4vw,27px);font-weight:800;line-height:1.25;margin-top:4px}
+  .kpi .k-note{font-size:12.5px;color:var(--muted)}
+  .kpi.best .k-note{color:#c3d2c0}
+  .gain-up{color:var(--green-700)}
+  .chart-box{background:#fff;border:1.5px solid var(--border-soft);border-radius:13px;padding:14px 10px 6px}
   .chart-legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted);padding:4px 8px 8px}
-  .dot{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px;margin-right:5px}
-  .band-sw{display:inline-block;width:16px;height:11px;border-radius:3px;background:rgba(22,163,74,.2);vertical-align:-1px;margin-right:5px}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px;margin-right:5px}
+  .band-sw{display:inline-block;width:16px;height:11px;border-radius:3px;background:rgba(23,107,60,.18);vertical-align:-1px;margin-right:5px}
   table{width:100%;border-collapse:collapse;font-size:15px;margin-top:14px}
-  th,td{padding:10px 10px;text-align:right;border-bottom:1px solid var(--border)}
+  th,td{padding:10px 10px;text-align:right;border-bottom:1px solid var(--border-soft)}
   th:first-child,td:first-child{text-align:left}
-  th{color:var(--muted);font-size:13px;font-weight:700}
-  tr.best-row{background:var(--green-100);font-weight:700}
-  .pill{display:inline-block;background:var(--amber);color:#fff;font-size:11.5px;font-weight:800;
+  th{color:var(--muted);font-size:12.5px;font-weight:700;letter-spacing:.4px}
+  th .en{font-size:10.5px;text-transform:uppercase;letter-spacing:1px;opacity:.8}
+  tr.best-row{background:var(--green-50);font-weight:700}
+  .pill{display:inline-flex;align-items:center;gap:4px;background:var(--gold);color:#fff;font-size:11.5px;font-weight:800;
     padding:2px 9px;border-radius:999px;margin-left:7px;vertical-align:2px}
-  .advice{background:var(--amber-50);border:1.5px solid #fde68a;border-radius:14px;padding:14px 16px;margin-top:16px;font-size:15.5px}
-  .advice b{color:#92400e}
+  .pill .ic{width:12px;height:12px}
+  .advice{background:#fbf6e7;border:1.5px solid var(--gold-soft);border-radius:13px;padding:14px 16px;margin-top:16px;font-size:15.5px}
+  .advice b{color:#7a5a10}
+  .advice .ic{color:var(--gold)}
   /* ---------- Buyers ---------- */
-  .buyer{display:flex;gap:14px;align-items:flex-start;border:1.5px solid var(--border);border-radius:15px;
-    padding:15px;margin-bottom:12px;background:#fff;transition:.15s}
-  .buyer:hover{border-color:var(--green-600);box-shadow:0 6px 18px rgba(20,83,45,.1)}
-  .buyer .avatar{width:50px;height:50px;border-radius:14px;background:var(--green-100);display:grid;place-items:center;font-size:25px;flex:none}
+  .buyer{display:flex;gap:14px;align-items:flex-start;border:1.5px solid var(--border-soft);border-radius:13px;
+    padding:15px;margin-bottom:11px;background:#fff;transition:.15s}
+  .buyer:hover{border-color:#c9d6c2}
+  .buyer .avatar{width:48px;height:48px;border-radius:12px;background:var(--green-100);color:var(--green-800);
+    display:grid;place-items:center;flex:none}
+  .buyer .avatar .ic{width:24px;height:24px}
   .buyer .b-main{flex:1;min-width:0}
   .buyer .b-name{font-weight:800;font-size:16.5px}
-  .verified{color:var(--green-700);font-size:13px;font-weight:700}
-  .buyer .b-meta{color:var(--muted);font-size:13.5px}
+  .verified{color:var(--green-700);font-size:12.5px;font-weight:700;white-space:nowrap}
+  .verified .ic{width:14px;height:14px}
+  .buyer .b-meta{color:var(--muted);font-size:13.5px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+  .buyer .b-meta .ic{width:14px;height:14px;color:#93a58f}
+  .buyer .b-meta .ic.star{color:var(--gold);fill:var(--gold)}
   .buyer .b-price{text-align:right;flex:none}
   .buyer .b-price b{font-size:20px;color:var(--green-800);display:block;line-height:1.15}
   .buyer .b-price span{font-size:12px;color:var(--muted)}
   .b-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-  .btn-call{background:var(--green-700);color:#fff;padding:8px 16px;font-size:14px}
-  .btn-sms{background:#fff;border:1.5px solid var(--green-700);color:var(--green-800);padding:8px 16px;font-size:14px}
-  .btn-call:hover,.btn-sms:hover{filter:brightness(1.08)}
+  .btn-call{background:var(--green-800);color:#fff;padding:8px 15px;font-size:14px}
+  .btn-sms{background:#fff;border:1.5px solid var(--green-800);color:var(--green-800);padding:8px 15px;font-size:14px}
+  .btn-call:hover{background:var(--green-700)} .btn-sms:hover{background:var(--green-50)}
   @media(max-width:520px){.buyer{flex-wrap:wrap}.buyer .b-price{text-align:left}}
   /* ---------- Calculator ---------- */
-  .calc-out{background:var(--green-50);border:1.5px solid var(--green-100);border-radius:14px;padding:16px;margin-top:18px}
-  .calc-line{display:flex;justify-content:space-between;padding:6px 0;font-size:15.5px;border-bottom:1px dashed var(--border)}
+  .calc-out{background:var(--green-50);border:1.5px solid var(--green-100);border-radius:13px;padding:16px;margin-top:18px}
+  .calc-line{display:flex;justify-content:space-between;padding:6px 0;font-size:15.5px;border-bottom:1px dashed #cfdec9}
   .calc-line:last-child{border-bottom:none}
   .calc-line.total{font-size:19px;font-weight:800}
   .profit-pos{color:var(--green-700)} .profit-neg{color:var(--red)}
   /* ---------- SMS demo ---------- */
-  .phone{max-width:340px;margin:6px auto 0;background:#111827;border-radius:36px;padding:14px 12px 20px;
-    box-shadow:0 18px 40px rgba(0,0,0,.28)}
-  .phone .notch{width:110px;height:22px;background:#111827;border-radius:0 0 14px 14px;margin:-14px auto 8px;position:relative;z-index:2}
-  .phone-screen{background:#e7f3e4;border-radius:26px;padding:16px 13px 18px;min-height:380px}
-  .sms-head{text-align:center;font-weight:800;color:var(--green-900);font-size:15px;padding-bottom:10px;border-bottom:1px solid #cfe3c8;margin-bottom:13px}
+  .phone{max-width:340px;margin:6px auto 0;background:#14231a;border-radius:36px;padding:14px 12px 20px;
+    box-shadow:0 18px 38px -14px rgba(8,42,26,.45)}
+  .phone .notch{width:110px;height:22px;background:#14231a;border-radius:0 0 14px 14px;margin:-14px auto 8px;position:relative;z-index:2}
+  .phone-screen{background:var(--cream);border-radius:26px;padding:16px 13px 18px;min-height:380px}
+  .sms-head{text-align:center;font-weight:800;color:var(--green-900);font-size:15px;padding-bottom:10px;border-bottom:1px solid var(--border);margin-bottom:13px}
+  .sms-head .ic{color:var(--green-700)}
   .sms-head span{display:block;font-size:11.5px;color:var(--muted);font-weight:500}
-  .bubble{background:#fff;border-radius:16px 16px 16px 5px;padding:11px 13px;font-size:14.5px;margin-bottom:11px;
-    box-shadow:0 2px 7px rgba(20,83,45,.1);max-width:94%}
+  .bubble{background:#fff;border:1px solid var(--border-soft);border-radius:15px 15px 15px 5px;padding:11px 13px;font-size:14.5px;margin-bottom:11px;
+    box-shadow:0 1px 3px rgba(12,59,36,.07);max-width:94%}
   .bubble .t{display:block;font-size:11px;color:#9db3a0;margin-top:5px;text-align:right}
   .bubble b{color:var(--green-800)}
+  .bubble .ic{color:var(--green-700);width:15px;height:15px}
   /* ---------- How / footer ---------- */
   .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
   @media(max-width:820px){.steps{grid-template-columns:repeat(2,1fr)}}
   @media(max-width:460px){.steps{grid-template-columns:1fr}}
-  .step{background:var(--green-50);border:1.5px solid var(--border);border-radius:15px;padding:17px 15px}
-  .step .n{width:34px;height:34px;border-radius:50%;background:var(--green-700);color:#fff;font-weight:800;
-    display:grid;place-items:center;font-size:16px;margin-bottom:9px}
-  .step b{display:block;font-size:16px;margin-bottom:3px}
-  .step p{font-size:14px;color:var(--muted)}
-  footer{background:var(--green-900);color:#d7ecd9;padding:30px 16px 36px;margin-top:26px;font-size:14.5px}
-  footer .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:22px}
+  .step{background:#fff;border:1.5px solid var(--border-soft);border-radius:13px;padding:16px 15px}
+  .step .n{width:32px;height:32px;border-radius:50%;background:var(--green-800);color:#fff;font-weight:800;
+    display:grid;place-items:center;font-size:15px;margin-bottom:9px}
+  .step b{display:block;font-size:15.5px;margin-bottom:3px}
+  .step p{font-size:13.5px;color:var(--muted)}
+  footer{background:var(--green-950);color:#cfdcc9;padding:34px 16px 38px;margin-top:26px;font-size:14.5px}
+  footer .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:24px}
   @media(max-width:700px){footer .wrap{grid-template-columns:1fr}}
-  footer h4{color:#fff;font-size:17px;margin-bottom:8px}
-  .disclaimer{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);border-radius:13px;padding:13px 15px}
-  /* toast */
-  #toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);background:var(--green-900);color:#fff;
+  footer h4{color:#f4f1e6;font-size:16.5px;margin-bottom:9px;display:flex;align-items:center;gap:8px}
+  footer h4 .ic{color:#bfe3c6}
+  .disclaimer{background:rgba(244,241,230,.06);border:1px solid rgba(244,241,230,.18);border-radius:13px;padding:14px 16px}
+  #toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);background:var(--green-950);color:#f4f1e6;
     padding:13px 22px;border-radius:999px;font-size:15px;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.3);
     transition:.35s;z-index:99;max-width:92vw;text-align:center}
   #toast.show{transform:translate(-50%,0)}
@@ -164,19 +199,26 @@
   <div class="wrap">
     <div class="topbar">
       <div class="logo">
-        <div class="logo-badge">🌱</div>
-        <h1>কৃষিবন্ধু<span class="en">KrishiBondhu</span></h1>
+        <div class="logo-badge" id="logoIcon"></div>
+        <h1><span data-i18n="brand">কৃষিবন্ধু</span><span class="en">KrishiBondhu</span></h1>
       </div>
-      <div class="badge">🏆 Adaptics Hackathon · Round 2 Prototype</div>
+      <div class="top-actions">
+        <div class="badge" id="badge"></div>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" id="langBn" class="active">বাংলা</button>
+          <button type="button" id="langEn">English</button>
+        </div>
+      </div>
     </div>
     <div class="hero">
-      <h2>ফসলের <span class="hl">ন্যায্য দাম</span> জানুন,<br>সঠিক সপ্তাহে বিক্রি করুন</h2>
-      <p>মধ্যস্বত্বভোগী ছাড়াই — আগামী ২–৪ সপ্তাহের দামের পূর্বাভাস, সেরা বিক্রির সময়, আর কাছের যাচাইকৃত ক্রেতার সঙ্গে সরাসরি যোগাযোগ। সব বাংলায়, ভয়েস ও SMS-এও।</p>
-      <p class="en-sub en">AI-powered crop price prediction &amp; direct market linkage for small farmers in Bangladesh.</p>
+      <div class="eyebrow" data-i18n="eyebrow">কৃষকের জন্য · বাংলায়</div>
+      <h2 data-i18n="heroTitle">ফসলের <span class="hl">ন্যায্য দাম</span> জানুন,<br>সঠিক সপ্তাহে বিক্রি করুন</h2>
+      <p data-i18n="heroText">মধ্যস্বত্বভোগী ছাড়াই — আগামী ২–৪ সপ্তাহের দামের পূর্বাভাস, সেরা বিক্রির সময়, আর কাছের যাচাইকৃত ক্রেতার সঙ্গে সরাসরি যোগাযোগ। সব বাংলায়, ভয়েস ও SMS-এও।</p>
+      <p class="en-sub en" data-i18n="heroSub">AI-powered crop price prediction &amp; direct market linkage for small farmers in Bangladesh.</p>
       <div class="stats">
-        <div class="stat"><b>৪৫%</b><span>কর্মজীবী মানুষ কৃষিতে<br><span class="en">of workforce in agriculture</span></span></div>
-        <div class="stat"><b>+১০–১৫%</b><span>লক্ষ্য: বাড়তি আয় / ফসল<br><span class="en">target income gain</span></span></div>
-        <div class="stat"><b>৬৪ জেলা</b><span>সারাদেশে সম্প্রসারণের পরিকল্পনা<br><span class="en">scale-up plan</span></span></div>
+        <div class="stat"><b data-i18n="stat1n">৪৫%</b><span data-i18n="stat1">কর্মজীবী মানুষ কৃষিতে<br><span class="en">of workforce in agriculture</span></span></div>
+        <div class="stat"><b data-i18n="stat2n">+১০–১৫%</b><span data-i18n="stat2">লক্ষ্য: বাড়তি আয় / ফসল<br><span class="en">target income gain</span></span></div>
+        <div class="stat"><b data-i18n="stat3n">৬৪ জেলা</b><span data-i18n="stat3">সারাদেশে সম্প্রসারণের পরিকল্পনা<br><span class="en">scale-up plan</span></span></div>
       </div>
     </div>
   </div>
@@ -186,62 +228,61 @@
 
   <!-- ============ 1. Forecast input ============ -->
   <section class="card" id="forecast-card">
-    <h3>📈 দামের পূর্বাভাস <span class="en">Price Forecast</span></h3>
-    <p class="sub">আপনার ফসল ও জেলা বেছে নিন — আমরা বলবো কোন সপ্তাহে বিক্রি করলে সবচেয়ে বেশি দাম পাবেন।<br>
-    <span class="en">Pick your crop and district — we predict the best week to sell.</span></p>
+    <h3><span class="h-ic" data-icon="chart"></span><span data-i18n="fcTitle">দামের পূর্বাভাস</span> <span class="en" data-i18n="fcTitleEn">Price Forecast</span></h3>
+    <p class="sub" data-i18n="fcSub">আপনার ফসল ও জেলা বেছে নিন — আমরা বলবো কোন সপ্তাহে বিক্রি করলে সবচেয়ে বেশি দাম পাবেন।<br><span class="en">Pick your crop and district — we predict the best week to sell.</span></p>
 
-    <label class="flabel">১. ফসল বেছে নিন <span class="en">/ Choose crop</span></label>
+    <label class="flabel" data-i18n="lblCrop">১. ফসল বেছে নিন <span class="en">/ Choose crop</span></label>
     <div class="crops" id="cropGrid"></div>
 
     <div class="row2">
       <div>
-        <label class="flabel" for="district">২. জেলা <span class="en">/ District</span></label>
+        <label class="flabel" for="district" data-i18n="lblDistrict">২. জেলা <span class="en">/ District</span></label>
         <select id="district"></select>
       </div>
       <div>
-        <label class="flabel" for="harvestDate">৩. ফসল তোলার তারিখ <span class="en">/ Harvest date</span></label>
+        <label class="flabel" for="harvestDate" data-i18n="lblDate">৩. ফসল তোলার তারিখ <span class="en">/ Harvest date</span></label>
         <input type="date" id="harvestDate">
       </div>
     </div>
     <div class="row2">
       <div>
-        <label class="flabel" for="quantity">৪. পরিমাণ (মণ) <span class="en">/ Quantity (maund)</span></label>
+        <label class="flabel" for="quantity" data-i18n="lblQty">৪. পরিমাণ (মণ) <span class="en">/ Quantity (maund)</span></label>
         <input type="number" id="quantity" value="20" min="1" max="10000" step="1">
-        <div class="unit-note">১ মণ = ৪০ কেজি · <span class="en">1 maund = 40 kg</span> · <span id="kgNote"></span></div>
+        <div class="unit-note"><span data-i18n="unitNote">১ মণ = ৪০ কেজি · <span class="en">1 maund = 40 kg</span></span> · <span id="kgNote"></span></div>
       </div>
       <div>
-        <label class="flabel" for="phone">মোবাইল নম্বর (SMS সতর্কতার জন্য) <span class="en">/ Mobile for SMS alerts</span></label>
+        <label class="flabel" for="phone" data-i18n="lblPhone">মোবাইল নম্বর (SMS সতর্কতার জন্য) <span class="en">/ Mobile for SMS alerts</span></label>
         <input type="tel" id="phone" placeholder="01XXXXXXXXX" maxlength="14">
-        <div class="unit-note">ঐচ্ছিক · <span class="en">Optional — demo only, nothing is sent</span></div>
+        <div class="unit-note" data-i18n="phoneNote">ঐচ্ছিক · <span class="en">Optional — demo only, nothing is sent</span></div>
       </div>
     </div>
 
-    <button class="btn btn-primary" id="predictBtn">🔮 দাম পূর্বাভাস দেখুন <span class="en" style="font-size:14px;font-weight:600">/ Predict Price</span></button>
-    <button class="btn btn-voice" id="voiceBtn">🎙️ ভয়েসে বলুন — যেমন: “আলু, রংপুর” <span class="en" style="font-size:12.5px">/ Voice input (Bangla)</span></button>
+    <button class="btn btn-primary" id="predictBtn"></button>
+    <button class="btn btn-voice" id="voiceBtn"></button>
   </section>
 
   <!-- ============ 2. Results ============ -->
   <section class="card" id="results">
-    <h3>✅ আপনার পূর্বাভাস <span class="en">Your Forecast</span></h3>
+    <h3><span class="h-ic" data-icon="checkCircle"></span><span data-i18n="resTitle">আপনার পূর্বাভাস</span> <span class="en" data-i18n="resTitleEn">Your Forecast</span></h3>
     <p class="sub" id="resultSub"></p>
     <div class="kpis">
       <div class="kpi">
-        <div class="k-label">আজকের দাম <span class="en">Today's price</span></div>
+        <div class="k-label"><span data-i18n="kTodayLbl">আজকের দাম</span> <span class="en" data-i18n="kTodayEn">Today's price</span></div>
         <div class="k-value" id="kToday">—</div>
         <div class="k-note" id="kTodayNote">প্রতি মণ</div>
       </div>
       <div class="kpi best">
-        <div class="k-label">⭐ সেরা বিক্রির সপ্তাহ <span class="en">Best week to sell</span></div>
+        <div class="k-label"><span data-icon="star"></span><span data-i18n="kBestLbl">সেরা বিক্রির সপ্তাহ</span> <span class="en" data-i18n="kBestEn">Best week to sell</span></div>
         <div class="k-value" id="kBest">—</div>
         <div class="k-note" id="kBestNote">—</div>
       </div>
       <div class="kpi">
-        <div class="k-label">সম্ভাব্য বাড়তি আয় <span class="en">Expected gain</span></div>
+        <div class="k-label"><span data-i18n="kGainLbl">সম্ভাব্য বাড়তি আয়</span> <span class="en" data-i18n="kGainEn">Expected gain</span></div>
         <div class="k-value gain-up" id="kGain">—</div>
-        <div class="k-note">আজ বিক্রির তুলনায়</div>
+        <div class="k-note" data-i18n="kGainNote">আজ বিক্রির তুলনায়</div>
       </div>
       <div class="kpi">
-        <div class="k-label">মোট সম্ভাব্য আয় <span class="en">Total expected income</span></div>
+        <div class="k-label"><span data-i18n="kTotalLbl">মোট সম্ভাব্য আয়</span> <span class="en" data-i18n="kTotalEn">Total expected income</span></div>
         <div class="k-value" id="kTotal">—</div>
         <div class="k-note" id="kTotalNote">—</div>
       </div>
@@ -250,20 +291,20 @@
     <div class="chart-box">
       <div id="chart"></div>
       <div class="chart-legend">
-        <span><span class="dot" style="background:#15803d"></span>পূর্বাভাস দাম <span class="en">(forecast)</span></span>
-        <span><span class="band-sw"></span>সম্ভাব্য সীমা <span class="en">(confidence range)</span></span>
-        <span><span class="dot" style="background:#f59e0b"></span>সেরা সপ্তাহ <span class="en">(best week)</span></span>
+        <span><span class="dot" style="background:#176b3c"></span><span data-i18n="legendFc">পূর্বাভাস দাম <span class="en">(forecast)</span></span></span>
+        <span><span class="band-sw"></span><span data-i18n="legendBand">সম্ভাব্য সীমা <span class="en">(confidence range)</span></span></span>
+        <span><span class="dot" style="background:#c98a1b"></span><span data-i18n="legendBest">সেরা সপ্তাহ <span class="en">(best week)</span></span></span>
       </div>
     </div>
 
     <div style="overflow-x:auto">
     <table>
       <thead><tr>
-        <th>সপ্তাহ <span class="en">Week</span></th>
-        <th>তারিখ <span class="en">Date</span></th>
-        <th>পূর্বাভাস দাম/মণ <span class="en">Price/maund</span></th>
-        <th>সম্ভাব্য সীমা <span class="en">Range</span></th>
-        <th>আজকের তুলনায় <span class="en">vs today</span></th>
+        <th data-i18n="thWeek">সপ্তাহ <span class="en">Week</span></th>
+        <th data-i18n="thDate">তারিখ <span class="en">Date</span></th>
+        <th data-i18n="thPrice">পূর্বাভাস দাম/মণ <span class="en">Price/maund</span></th>
+        <th data-i18n="thRange">সম্ভাব্য সীমা <span class="en">Range</span></th>
+        <th data-i18n="thVs">আজকের তুলনায় <span class="en">vs today</span></th>
       </tr></thead>
       <tbody id="forecastTable"></tbody>
     </table>
@@ -275,33 +316,31 @@
   <!-- ============ 3. Buyers + Calculator ============ -->
   <div class="grid2">
     <section class="card" style="margin-bottom:0">
-      <h3>🤝 কাছের যাচাইকৃত ক্রেতা <span class="en">Verified Buyers Near You</span></h3>
-      <p class="sub" id="buyerSub">মধ্যস্বত্বভোগী ছাড়া সরাসরি বিক্রি করুন — দাম স্বচ্ছ, টাকা সংগ্রহের সময় নগদে।<br>
-      <span class="en">Sell directly — transparent prices, cash on collection.</span></p>
+      <h3><span class="h-ic" data-icon="users"></span><span data-i18n="buyTitle">কাছের যাচাইকৃত ক্রেতা</span> <span class="en" data-i18n="buyTitleEn">Verified Buyers Near You</span></h3>
+      <p class="sub" id="buyerSub"></p>
       <div id="buyerList"></div>
     </section>
 
     <section class="card" style="margin-bottom:0">
-      <h3>🧮 খরচ বনাম আয় <span class="en">Cost vs Income Calculator</span></h3>
-      <p class="sub">আপনার খরচ বসান — লাভ কত হবে হিসাব করে দিচ্ছি।<br>
-      <span class="en">Enter your costs — see your profit instantly.</span></p>
+      <h3><span class="h-ic" data-icon="calculator"></span><span data-i18n="calcTitle">খরচ বনাম আয়</span> <span class="en" data-i18n="calcTitleEn">Cost vs Income Calculator</span></h3>
+      <p class="sub" data-i18n="calcSub">আপনার খরচ বসান — লাভ কত হবে হিসাব করে দিচ্ছি।<br><span class="en">Enter your costs — see your profit instantly.</span></p>
       <div class="row2">
-        <div><label class="flabel" for="cSeed">বীজ / চারা (৳)</label><input type="number" id="cSeed" value="4000" min="0"></div>
-        <div><label class="flabel" for="cFert">সার ও কীটনাশক (৳)</label><input type="number" id="cFert" value="6000" min="0"></div>
+        <div><label class="flabel" for="cSeed" data-i18n="cSeed">বীজ / চারা (৳)</label><input type="number" id="cSeed" value="4000" min="0"></div>
+        <div><label class="flabel" for="cFert" data-i18n="cFert">সার ও কীটনাশক (৳)</label><input type="number" id="cFert" value="6000" min="0"></div>
       </div>
       <div class="row2">
-        <div><label class="flabel" for="cLabour">শ্রমিক খরচ (৳)</label><input type="number" id="cLabour" value="8000" min="0"></div>
-        <div><label class="flabel" for="cTransport">পরিবহন (৳)</label><input type="number" id="cTransport" value="2000" min="0"></div>
+        <div><label class="flabel" for="cLabour" data-i18n="cLabour">শ্রমিক খরচ (৳)</label><input type="number" id="cLabour" value="8000" min="0"></div>
+        <div><label class="flabel" for="cTransport" data-i18n="cTransport">পরিবহন (৳)</label><input type="number" id="cTransport" value="2000" min="0"></div>
       </div>
       <div class="row2">
-        <div><label class="flabel" for="cQty">ফসলের পরিমাণ (মণ)</label><input type="number" id="cQty" value="20" min="0" step="0.5"></div>
-        <div><label class="flabel" for="cPrice">বিক্রির দাম/মণ (৳)</label><input type="number" id="cPrice" value="0" min="0"></div>
+        <div><label class="flabel" for="cQty" data-i18n="cQty">ফসলের পরিমাণ (মণ)</label><input type="number" id="cQty" value="20" min="0" step="0.5"></div>
+        <div><label class="flabel" for="cPrice" data-i18n="cPrice">বিক্রির দাম/মণ (৳)</label><input type="number" id="cPrice" value="0" min="0"></div>
       </div>
       <div class="calc-out">
-        <div class="calc-line"><span>মোট খরচ <span class="en" style="color:var(--muted);font-size:12.5px">Total cost</span></span><b id="oCost">—</b></div>
-        <div class="calc-line"><span>মোট আয় <span class="en" style="color:var(--muted);font-size:12.5px">Total income</span></span><b id="oIncome">—</b></div>
-        <div class="calc-line total"><span>লাভ / ক্ষতি <span class="en" style="font-size:13px">Profit</span></span><span id="oProfit">—</span></div>
-        <div class="calc-line"><span>খরচের উপর লাভ <span class="en" style="color:var(--muted);font-size:12.5px">Return on cost</span></span><b id="oRoi">—</b></div>
+        <div class="calc-line"><span data-i18n="oCostLbl">মোট খরচ <span class="en" style="color:var(--muted);font-size:12.5px">Total cost</span></span><b id="oCost">—</b></div>
+        <div class="calc-line"><span data-i18n="oIncomeLbl">মোট আয় <span class="en" style="color:var(--muted);font-size:12.5px">Total income</span></span><b id="oIncome">—</b></div>
+        <div class="calc-line total"><span data-i18n="oProfitLbl">লাভ / ক্ষতি <span class="en" style="font-size:13px">Profit</span></span><span id="oProfit">—</span></div>
+        <div class="calc-line"><span data-i18n="oRoiLbl">খরচের উপর লাভ <span class="en" style="color:var(--muted);font-size:12.5px">Return on cost</span></span><b id="oRoi">—</b></div>
       </div>
     </section>
   </div>
@@ -309,31 +348,27 @@
   <!-- ============ 4. SMS demo + How it works ============ -->
   <div class="grid2" style="margin-top:20px">
     <section class="card" style="margin-bottom:0">
-      <h3>📱 SMS সতর্কতা <span class="en">SMS Alerts — No Smartphone Needed</span></h3>
-      <p class="sub">স্মার্টফোন বা ইন্টারনেট না থাকলেও চলবে — সাধারণ ফোনে বাংলায় SMS আসবে।<br>
-      <span class="en">Works on any basic phone, in Bangla.</span></p>
+      <h3><span class="h-ic" data-icon="message"></span><span data-i18n="smsTitle">SMS সতর্কতা</span> <span class="en" data-i18n="smsTitleEn">SMS Alerts — No Smartphone Needed</span></h3>
+      <p class="sub" data-i18n="smsSub">স্মার্টফোন বা ইন্টারনেট না থাকলেও চলবে — সাধারণ ফোনে বাংলায় SMS আসবে।<br><span class="en">Works on any basic phone, in Bangla.</span></p>
       <div class="phone">
         <div class="notch"></div>
         <div class="phone-screen">
-          <div class="sms-head">কৃষিবন্ধু <span class="en">KrishiBondhu · SMS</span></div>
+          <div class="sms-head"><span data-icon="sprout"></span> <span data-i18n="smsHead">কৃষিবন্ধু</span> <span class="en">KrishiBondhu · SMS</span></div>
           <div id="smsList"></div>
         </div>
       </div>
     </section>
 
     <section class="card" style="margin-bottom:0">
-      <h3>⚙️ কীভাবে কাজ করে <span class="en">How It Works</span></h3>
-      <p class="sub">চারটি সহজ ধাপে — মাঠে দাঁড়িয়েই সিদ্ধান্ত।<br>
-      <span class="en">Four simple steps, decided right in the field.</span></p>
+      <h3><span class="h-ic" data-icon="settings"></span><span data-i18n="howTitle">কীভাবে কাজ করে</span> <span class="en" data-i18n="howTitleEn">How It Works</span></h3>
+      <p class="sub" data-i18n="howSub">চারটি সহজ ধাপে — মাঠে দাঁড়িয়েই সিদ্ধান্ত।<br><span class="en">Four simple steps, decided right in the field.</span></p>
       <div class="steps" style="grid-template-columns:1fr 1fr">
-        <div class="step"><div class="n">১</div><b>ফসল ও জেলা বাছুন</b><p>ভয়েস, লেখা বা SMS — যেভাবে সুবিধা। <span class="en">Voice, text or SMS.</span></p></div>
-        <div class="step"><div class="n">২</div><b>AI দাম পূর্বাভাস</b><p>গত বাজারদর, মৌসুম, আবহাওয়া ও সরবরাহ বিশ্লেষণ করে ২–৪ সপ্তাহের পূর্বাভাস। <span class="en">ML forecast from market, season &amp; weather data.</span></p></div>
-        <div class="step"><div class="n">৩</div><b>সেরা সপ্তাহ জানুন</b><p>কোন সপ্তাহে বিক্রি করলে সবচেয়ে বেশি লাভ — সম্ভাব্য সীমাসহ। <span class="en">Best week, with a confidence range.</span></p></div>
-        <div class="step"><div class="n">৪</div><b>সরাসরি ক্রেতাকে বিক্রি</b><p>কাছের যাচাইকৃত পাইকার/হিমাগার/সমবায় — ফোনে চুক্তি, গ্রাম থেকে সংগ্রহ, নগদ টাকা। <span class="en">Verified buyers collect from your village.</span></p></div>
+        <div class="step"><div class="n" data-i18n="n1">১</div><b data-i18n="step1t">ফসল ও জেলা বাছুন</b><p data-i18n="step1">ভয়েস, লেখা বা SMS — যেভাবে সুবিধা। <span class="en">Voice, text or SMS.</span></p></div>
+        <div class="step"><div class="n" data-i18n="n2">২</div><b data-i18n="step2t">AI দাম পূর্বাভাস</b><p data-i18n="step2">গত বাজারদর, মৌসুম, আবহাওয়া ও সরবরাহ বিশ্লেষণ করে ২–৪ সপ্তাহের পূর্বাভাস। <span class="en">ML forecast from market, season &amp; weather data.</span></p></div>
+        <div class="step"><div class="n" data-i18n="n3">৩</div><b data-i18n="step3t">সেরা সপ্তাহ জানুন</b><p data-i18n="step3">কোন সপ্তাহে বিক্রি করলে সবচেয়ে বেশি লাভ — সম্ভাব্য সীমাসহ। <span class="en">Best week, with a confidence range.</span></p></div>
+        <div class="step"><div class="n" data-i18n="n4">৪</div><b data-i18n="step4t">সরাসরি ক্রেতাকে বিক্রি</b><p data-i18n="step4">কাছের যাচাইকৃত পাইকার/হিমাগার/সমবায় — ফোনে চুক্তি, গ্রাম থেকে সংগ্রহ, নগদ টাকা। <span class="en">Verified buyers collect from your village.</span></p></div>
       </div>
-      <div class="advice" style="margin-top:16px">
-        🛡️ <b>নিরাপত্তা:</b> পূর্বাভাস কখনো একটিমাত্র দাম নয় — সবসময় সম্ভাব্য সীমা দেওয়া হয়। জরুরি টাকার দরকার হলে “এখনই বিক্রি” বিকল্পও থাকে। ক্রেতা যাচাই, রেটিং ও সমবায়ের মধ্যস্থতায় প্রতারণা রোধ করা হয়।
-      </div>
+      <div class="advice" style="margin-top:16px" id="safetyBox"></div>
     </section>
   </div>
 
@@ -342,19 +377,18 @@
 <footer>
   <div class="wrap">
     <div>
-      <h4>🌱 কৃষিবন্ধু · <span class="en">KrishiBondhu</span></h4>
-      <p>ন্যায্য দামের তথ্য, সঠিক সময়ে, কৃষকের নিজের ভাষায় — গ্রামীণ আয় বাড়ানোর সবচেয়ে সস্তা উপায়।<br>
-      <span class="en">Fair price information, at the right time, in the farmer's own language.</span></p>
-      <p style="margin-top:12px"><b style="color:#fff">Participant:</b> Mahfuzur Rahman Mim<br>
+      <h4><span data-icon="sprout"></span><span data-i18n="footBrand">কৃষিবন্ধু</span> · <span class="en">KrishiBondhu</span></h4>
+      <p data-i18n="footTag">ন্যায্য দামের তথ্য, সঠিক সময়ে, কৃষকের নিজের ভাষায় — গ্রামীণ আয় বাড়ানোর সবচেয়ে সস্তা উপায়।<br><span class="en">Fair price information, at the right time, in the farmer's own language.</span></p>
+      <p style="margin-top:12px" data-i18n="footPart"><b style="color:#f4f1e6">Participant:</b> Mahfuzur Rahman Mim<br>
       BSc in Computer Science &amp; Engineering (final year)<br>
       University of Liberal Arts Bangladesh (ULAB)<br>
-      <span class="en">Adaptics – Open Innovation Hackathon · Round 2 Prototype</span><br>
+      <span class="en">Adaptics – Open Innovation Hackathon · Top 30 Finalist</span><br>
       Domains: Agricultural Supply Chain Management + AI in Rural Development &amp; Economic Empowerment</p>
     </div>
     <div>
-      <h4>⚠️ ডেমো নোট <span class="en">Demo Note</span></h4>
-      <div class="disclaimer">
-        <p><b style="color:#fff">Demo prototype with sample market data for hackathon evaluation.</b></p>
+      <h4><span data-icon="alert"></span><span data-i18n="demoTitle">ডেমো নোট</span> <span class="en">Demo Note</span></h4>
+      <div class="disclaimer" data-i18n="disclaimer">
+        <p><b style="color:#f4f1e6">Demo prototype with sample market data for hackathon evaluation.</b></p>
         <p style="margin-top:7px">এটি একটি ডেমো প্রোটোটাইপ — এখানে দেখানো দাম, পূর্বাভাস ও ক্রেতার তথ্য নমুনা (sample) ডেটা, প্রকৃত লাইভ বাজারদর নয়। আসল সংস্করণে সরকারি বাজারদর (কৃষি বিপণন অধিদপ্তর), আবহাওয়া ডেটা ও যাচাইকৃত ক্রেতা নেটওয়ার্ক যুক্ত হবে।</p>
         <p class="en" style="margin-top:7px;font-size:13px;opacity:.85">Prices, forecasts and buyer listings shown here are sample data, not live market prices. The production version will use official market-price data, weather APIs and a verified buyer network. No SMS is actually sent from this demo.</p>
       </div>
@@ -366,14 +400,47 @@
 
 <script>
 "use strict";
+/* ================= Icons (inline SVG, Lucide-style stroke) ================= */
+const ICON_PATHS = {
+  sprout:'<path d="M7 20h10"/><path d="M12 20v-9"/><path d="M12 11C12 7.5 9.5 5 5.5 5c0 4 2.5 6 6.5 6z"/><path d="M12 9c0-3 2-5 5.5-5 0 3.5-2 5.5-5.5 5z"/>',
+  trophy:'<path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v6a5 5 0 0 1-10 0z"/><path d="M7 6H4a1 1 0 0 0-1 1c0 2.2 1.8 4 4 4"/><path d="M17 6h3a1 1 0 0 1 1 1c0 2.2-1.8 4-4 4"/>',
+  chart:'<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m7 14 4-4 3 3 5-6"/><path d="M15 7h4v4"/>',
+  checkCircle:'<circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/>',
+  check:'<path d="M4 12.5 9.5 18 20 6.5"/>',
+  users:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6"/><path d="M17.5 14.8c2.1.6 3.5 2.4 3.5 5.2"/>',
+  calculator:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/>',
+  message:'<path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/>',
+  settings:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/>',
+  shield:'<path d="M12 3 5 5.8v5.4c0 4.6 3 7.7 7 9.3 4-1.6 7-4.7 7-9.3V5.8z"/><path d="m9 11.8 2.2 2.2 4-4.2"/>',
+  alert:'<path d="M12 4 2.8 20h18.4z"/><path d="M12 10v4.5"/><path d="M12 17.4h.01"/>',
+  bulb:'<path d="M9.5 18h5"/><path d="M10.5 21h3"/><path d="M12 3a6 6 0 0 1 3.6 10.8c-.7.6-1.1 1.2-1.1 2.2h-5c0-1-.4-1.6-1.1-2.2A6 6 0 0 1 12 3z"/>',
+  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/>',
+  phone:'<path d="M5 4h4l1.5 4.5L8 10.5a12 12 0 0 0 5.5 5.5l2-2.5L20 15v4a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 3 6.2 2 2 0 0 1 5 4z"/>',
+  star:'<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/>',
+  pin:'<path d="M12 21s-6.5-5.4-6.5-10.4A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.6C18.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.4" r="2.3"/>',
+  truck:'<path d="M2.5 6h11v10h-11z"/><path d="M13.5 10h4l3.5 3.5V16h-7.5"/><circle cx="6.5" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>',
+  store:'<path d="M4 7 5.5 3.5h13L20 7"/><path d="M4 7a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5.5 11.5V20h13v-8.5"/><path d="M9.5 20v-5h5v5"/>',
+  snow:'<path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/><path d="m9 5 3 2.4L15 5M9 19l3-2.4 3 2.4"/>',
+  factory:'<path d="M3.5 21V10l6 4v-4l6 4V6.5h5V21z"/><path d="M3.5 21h17"/><path d="M8 17.5h.01M12.5 17.5h.01M17 17.5h.01"/>',
+  wheat:'<path d="M12 21V9"/><path d="M12 9C12 6 10 4 7 3.5 7 6.5 9 8.5 12 9z"/><path d="M12 9c0-3 2-5 5-5.5 0 3-2 5-5 5.5z"/><path d="M12 14c0-3-2-5-5-5.5 0 3 2 5 5 5.5z"/><path d="M12 14c0-3 2-5 5-5.5 0 3-2 5-5 5.5z"/>',
+  potato:'<path d="M7.5 4.5c4.5-1.6 11 1.4 12 6.2 1 4.5-2.6 8.8-7.5 9.3-4.6.5-9-2.8-9.4-7C2.2 8.8 4.3 5.6 7.5 4.5z"/><path d="M8.5 10h.01M13.5 8.5h.01M11 14.5h.01M15.5 13h.01"/>',
+  onion:'<path d="M12 7c4.2 1.8 6.5 5 6.5 8.4A6.5 6.5 0 0 1 12 22a6.5 6.5 0 0 1-6.5-6.6C5.5 12 7.8 8.8 12 7z"/><path d="M12 7c-.4-1.8.4-3.4 2-4.5"/><path d="M12 7c.2-1.9-.8-3.3-2.4-4"/><path d="M9.2 21.2c-1.6-2.6-1.8-7-.4-11M14.8 21.2c1.6-2.6 1.8-7 .4-11"/>',
+  tomato:'<circle cx="12" cy="14" r="7.5"/><path d="M12 6.5c-1-1.6-2.8-2.3-5-2 .6 1.9 2 3 3.6 3.2M12 6.5c1-1.6 2.8-2.3 5-2-.6 1.9-2 3-3.6 3.2M12 6.5V4"/>',
+  chilli:'<path d="M15.5 5.5c3.5 3.8 3.2 9.3-.8 13-3 2.8-7.6 3.4-11.2 1.6 4.2-.4 7.8-2.4 9.9-5.6 1.7-2.6 2.3-5.8 2.1-9z"/><path d="M15.5 5.5c.2-1.7 1.3-2.9 3-3.4"/>',
+  brinjal:'<path d="M14.5 6.5c3.8 1.4 5.8 5.4 4.6 9.4-1.3 4.4-6 6.6-10 4.9-3.8-1.6-5.4-6-3.7-9.7 1.5-3.3 5.2-5.3 9.1-4.6z"/><path d="M13.8 6.8c-.6-2 .3-3.8 2.2-4.8"/><path d="M10 6.2c1.2 1.4 3.4 1.9 5.4 1.2-1 1.8-3 2.7-5 2.3"/>',
+  spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/>'
+};
+const icon = (name, cls) =>
+  `<svg class="ic${cls?" "+cls:""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PATHS[name]||""}</svg>`;
+
 /* ================= Data (sample / demo) ================= */
 const CROPS = [
-  {id:"rice",   bn:"ধান",    en:"Rice",    emo:"🌾", base:1250, trend:0.012, vol:0.05, seasonAmp:0.10, seasonPhase:0.4},
-  {id:"potato", bn:"আলু",    en:"Potato",  emo:"🥔", base:980,  trend:0.028, vol:0.09, seasonAmp:0.20, seasonPhase:1.6},
-  {id:"onion",  bn:"পেঁয়াজ", en:"Onion",   emo:"🧅", base:2600, trend:0.035, vol:0.13, seasonAmp:0.24, seasonPhase:2.4},
-  {id:"tomato", bn:"টমেটো",  en:"Tomato",  emo:"🍅", base:1450, trend:-0.018,vol:0.15, seasonAmp:0.28, seasonPhase:3.1},
-  {id:"chilli", bn:"মরিচ",   en:"Chilli",  emo:"🌶️", base:3200, trend:0.022, vol:0.12, seasonAmp:0.22, seasonPhase:0.9},
-  {id:"brinjal",bn:"বেগুন",  en:"Brinjal", emo:"🍆", base:1150, trend:0.008, vol:0.10, seasonAmp:0.17, seasonPhase:4.2}
+  {id:"rice",   bn:"ধান",    en:"Rice",    icon:"wheat",   base:1250, trend:0.012, vol:0.05, seasonAmp:0.10, seasonPhase:0.4},
+  {id:"potato", bn:"আলু",    en:"Potato",  icon:"potato",  base:980,  trend:0.028, vol:0.09, seasonAmp:0.20, seasonPhase:1.6},
+  {id:"onion",  bn:"পেঁয়াজ", en:"Onion",   icon:"onion",   base:2600, trend:0.035, vol:0.13, seasonAmp:0.24, seasonPhase:2.4},
+  {id:"tomato", bn:"টমেটো",  en:"Tomato",  icon:"tomato",  base:1450, trend:-0.018,vol:0.15, seasonAmp:0.28, seasonPhase:3.1},
+  {id:"chilli", bn:"মরিচ",   en:"Chilli",  icon:"chilli",  base:3200, trend:0.022, vol:0.12, seasonAmp:0.22, seasonPhase:0.9},
+  {id:"brinjal",bn:"বেগুন",  en:"Brinjal", icon:"brinjal", base:1150, trend:0.008, vol:0.10, seasonAmp:0.17, seasonPhase:4.2}
 ];
 const DISTRICTS = [
   {id:"dhaka",    bn:"ঢাকা",     en:"Dhaka",    mult:1.08},
@@ -386,25 +453,151 @@ const DISTRICTS = [
   {id:"barishal", bn:"বরিশাল",   en:"Barishal", mult:0.99}
 ];
 const BUYER_TEMPLATES = [
-  {name:"রহিম ট্রেডার্স",        type:"পাইকারি ক্রেতা",   en:"Wholesale buyer",   emo:"🏪", dist:2.4, rating:4.8, deals:132, premium:0.035},
-  {name:"সোনালী হিমাগার লিমিটেড", type:"হিমাগার (কোল্ড স্টোরেজ)", en:"Cold storage", emo:"❄️", dist:5.1, rating:4.7, deals:98,  premium:0.02},
-  {name:"কৃষক সমবায় সমিতি",      type:"সমবায়",           en:"Farmer cooperative",emo:"🤝", dist:1.8, rating:4.9, deals:210, premium:0.045},
-  {name:"নিউ বাজার এন্টারপ্রাইজ",  type:"পাইকারি ক্রেতা",   en:"Wholesale buyer",   emo:"🚚", dist:7.6, rating:4.5, deals:76,  premium:0.01},
-  {name:"গ্রিন ফ্রেশ সাপ্লাই",    type:"প্রসেসর / রপ্তানিকারক", en:"Processor / exporter", emo:"🏭", dist:11.3, rating:4.6, deals:54, premium:0.055}
+  {name:"রহিম ট্রেডার্স", nameEn:"Rahim Traders", type:"পাইকারি ক্রেতা", typeEn:"Wholesale buyer", en:"Wholesale buyer", icon:"store", dist:2.4, rating:4.8, deals:132, premium:0.035},
+  {name:"সোনালী হিমাগার লিমিটেড", nameEn:"Sonali Cold Storage Ltd", type:"হিমাগার (কোল্ড স্টোরেজ)", typeEn:"Cold storage", en:"Cold storage", icon:"snow", dist:5.1, rating:4.7, deals:98, premium:0.02},
+  {name:"কৃষক সমবায় সমিতি", nameEn:"Farmers' Cooperative Society", type:"সমবায়", typeEn:"Farmer cooperative", en:"Farmer cooperative", icon:"users", dist:1.8, rating:4.9, deals:210, premium:0.045},
+  {name:"নিউ বাজার এন্টারপ্রাইজ", nameEn:"New Bazar Enterprise", type:"পাইকারি ক্রেতা", typeEn:"Wholesale buyer", en:"Wholesale buyer", icon:"truck", dist:7.6, rating:4.5, deals:76, premium:0.01},
+  {name:"গ্রিন ফ্রেশ সাপ্লাই", nameEn:"Green Fresh Supply", type:"প্রসেসর / রপ্তানিকারক", typeEn:"Processor / exporter", en:"Processor / exporter", icon:"factory", dist:11.3, rating:4.6, deals:54, premium:0.055}
 ];
-const BN_DIGITS = ["০","১","২","৩","৪","৫","৬","৭","৮","৯"];
-const bnNum = n => String(n).replace(/\d/g, d => BN_DIGITS[+d]);
-const fmtTk = n => "৳" + bnNum(Math.round(n).toLocaleString("en-IN"));
-const fmtPct = p => (p >= 0 ? "+" : "−") + bnNum(Math.abs(p).toFixed(1)) + "%";
 
-/* deterministic pseudo-random from a string seed (stable demo "ML" model) */
+/* ================= Language ================= */
+let lang = "bn";
+const T = {
+bn:{
+  brand:"কৃষিবন্ধু", eyebrow:"কৃষকের জন্য · বাংলায়",
+  heroTitle:'ফসলের <span class="hl">ন্যায্য দাম</span> জানুন,<br>সঠিক সপ্তাহে বিক্রি করুন',
+  heroText:"মধ্যস্বত্বভোগী ছাড়াই — আগামী ২–৪ সপ্তাহের দামের পূর্বাভাস, সেরা বিক্রির সময়, আর কাছের যাচাইকৃত ক্রেতার সঙ্গে সরাসরি যোগাযোগ। সব বাংলায়, ভয়েস ও SMS-এও।",
+  heroSub:"AI-powered crop price prediction &amp; direct market linkage for small farmers in Bangladesh.",
+  stat1n:"৪৫%", stat1:'কর্মজীবী মানুষ কৃষিতে<br><span class="en">of workforce in agriculture</span>',
+  stat2n:"+১০–১৫%", stat2:'লক্ষ্য: বাড়তি আয় / ফসল<br><span class="en">target income gain</span>',
+  stat3n:"৬৪ জেলা", stat3:'সারাদেশে সম্প্রসারণের পরিকল্পনা<br><span class="en">scale-up plan</span>',
+  badge:"Adaptics Hackathon · Top 30 Finalist",
+  fcTitle:"দামের পূর্বাভাস", fcTitleEn:"Price Forecast",
+  fcSub:'আপনার ফসল ও জেলা বেছে নিন — আমরা বলবো কোন সপ্তাহে বিক্রি করলে সবচেয়ে বেশি দাম পাবেন।<br><span class="en">Pick your crop and district — we predict the best week to sell.</span>',
+  lblCrop:'১. ফসল বেছে নিন <span class="en">/ Choose crop</span>',
+  lblDistrict:'২. জেলা <span class="en">/ District</span>',
+  lblDate:'৩. ফসল তোলার তারিখ <span class="en">/ Harvest date</span>',
+  lblQty:'৪. পরিমাণ (মণ) <span class="en">/ Quantity (maund)</span>',
+  unitNote:'১ মণ = ৪০ কেজি · <span class="en">1 maund = 40 kg</span>',
+  lblPhone:'মোবাইল নম্বর (SMS সতর্কতার জন্য) <span class="en">/ Mobile for SMS alerts</span>',
+  phoneNote:'ঐচ্ছিক · <span class="en">Optional — demo only, nothing is sent</span>',
+  predictBtn:'দাম পূর্বাভাস দেখুন <span class="en" style="font-size:14px;font-weight:600">/ Predict Price</span>',
+  voiceBtn:'ভয়েসে বলুন — যেমন: “আলু, রংপুর” <span class="en" style="font-size:12.5px">/ Voice input (Bangla)</span>',
+  listening:"শুনছি… ফসল ও জেলার নাম বলুন",
+  resTitle:"আপনার পূর্বাভাস", resTitleEn:"Your Forecast",
+  kTodayLbl:"আজকের দাম", kTodayEn:"Today's price",
+  kBestLbl:"সেরা বিক্রির সপ্তাহ", kBestEn:"Best week to sell",
+  kGainLbl:"সম্ভাব্য বাড়তি আয়", kGainEn:"Expected gain", kGainNote:"আজ বিক্রির তুলনায়",
+  kTotalLbl:"মোট সম্ভাব্য আয়", kTotalEn:"Total expected income",
+  legendFc:'পূর্বাভাস দাম <span class="en">(forecast)</span>',
+  legendBand:'সম্ভাব্য সীমা <span class="en">(confidence range)</span>',
+  legendBest:'সেরা সপ্তাহ <span class="en">(best week)</span>',
+  thWeek:'সপ্তাহ <span class="en">Week</span>', thDate:'তারিখ <span class="en">Date</span>',
+  thPrice:'পূর্বাভাস দাম/মণ <span class="en">Price/maund</span>',
+  thRange:'সম্ভাব্য সীমা <span class="en">Range</span>', thVs:'আজকের তুলনায় <span class="en">vs today</span>',
+  buyTitle:"কাছের যাচাইকৃত ক্রেতা", buyTitleEn:"Verified Buyers Near You",
+  calcTitle:"খরচ বনাম আয়", calcTitleEn:"Cost vs Income Calculator",
+  calcSub:'আপনার খরচ বসান — লাভ কত হবে হিসাব করে দিচ্ছি।<br><span class="en">Enter your costs — see your profit instantly.</span>',
+  cSeed:"বীজ / চারা (৳)", cFert:"সার ও কীটনাশক (৳)", cLabour:"শ্রমিক খরচ (৳)", cTransport:"পরিবহন (৳)",
+  cQty:"ফসলের পরিমাণ (মণ)", cPrice:"বিক্রির দাম/মণ (৳)",
+  oCostLbl:'মোট খরচ <span class="en" style="color:var(--muted);font-size:12.5px">Total cost</span>',
+  oIncomeLbl:'মোট আয় <span class="en" style="color:var(--muted);font-size:12.5px">Total income</span>',
+  oProfitLbl:'লাভ / ক্ষতি <span class="en" style="font-size:13px">Profit</span>',
+  oRoiLbl:'খরচের উপর লাভ <span class="en" style="color:var(--muted);font-size:12.5px">Return on cost</span>',
+  smsTitle:"SMS সতর্কতা", smsTitleEn:"SMS Alerts — No Smartphone Needed",
+  smsSub:'স্মার্টফোন বা ইন্টারনেট না থাকলেও চলবে — সাধারণ ফোনে বাংলায় SMS আসবে।<br><span class="en">Works on any basic phone, in Bangla.</span>',
+  smsHead:"কৃষিবন্ধু",
+  howTitle:"কীভাবে কাজ করে", howTitleEn:"How It Works",
+  howSub:'চারটি সহজ ধাপে — মাঠে দাঁড়িয়েই সিদ্ধান্ত।<br><span class="en">Four simple steps, decided right in the field.</span>',
+  n1:"১", n2:"২", n3:"৩", n4:"৪",
+  step1t:"ফসল ও জেলা বাছুন", step1:'ভয়েস, লেখা বা SMS — যেভাবে সুবিধা। <span class="en">Voice, text or SMS.</span>',
+  step2t:"AI দাম পূর্বাভাস", step2:'গত বাজারদর, মৌসুম, আবহাওয়া ও সরবরাহ বিশ্লেষণ করে ২–৪ সপ্তাহের পূর্বাভাস। <span class="en">Forecast from market, season &amp; weather data.</span>',
+  step3t:"সেরা সপ্তাহ জানুন", step3:'কোন সপ্তাহে বিক্রি করলে সবচেয়ে বেশি লাভ — সম্ভাব্য সীমাসহ। <span class="en">Best week, with a confidence range.</span>',
+  step4t:"সরাসরি ক্রেতাকে বিক্রি", step4:'কাছের যাচাইকৃত পাইকার/হিমাগার/সমবায় — ফোনে চুক্তি, গ্রাম থেকে সংগ্রহ, নগদ টাকা। <span class="en">Verified buyers collect from your village.</span>',
+  safety:'<b>নিরাপত্তা:</b> পূর্বাভাস কখনো একটিমাত্র দাম নয় — সবসময় সম্ভাব্য সীমা দেওয়া হয়। জরুরি টাকার দরকার হলে “এখনই বিক্রি” বিকল্পও থাকে। ক্রেতা যাচাই, রেটিং ও সমবায়ের মধ্যস্থতায় প্রতারণা রোধ করা হয়।',
+  footBrand:"কৃষিবন্ধু",
+  footTag:'ন্যায্য দামের তথ্য, সঠিক সময়ে, কৃষকের নিজের ভাষায় — গ্রামীণ আয় বাড়ানোর সবচেয়ে সস্তা উপায়।<br><span class="en">Fair price information, at the right time, in the farmer\'s own language.</span>',
+  footPart:'<b style="color:#f4f1e6">Participant:</b> Mahfuzur Rahman Mim<br>BSc in Computer Science &amp; Engineering (final year)<br>University of Liberal Arts Bangladesh (ULAB)<br><span class="en">Adaptics – Open Innovation Hackathon · Top 30 Finalist</span><br>Domains: Agricultural Supply Chain Management + AI in Rural Development &amp; Economic Empowerment',
+  demoTitle:"ডেমো নোট",
+  disclaimer:'<p><b style="color:#f4f1e6">Demo prototype with sample market data for hackathon evaluation.</b></p><p style="margin-top:7px">এটি একটি ডেমো প্রোটোটাইপ — এখানে দেখানো দাম, পূর্বাভাস ও ক্রেতার তথ্য নমুনা (sample) ডেটা, প্রকৃত লাইভ বাজারদর নয়। আসল সংস্করণে সরকারি বাজারদর (কৃষি বিপণন অধিদপ্তর), আবহাওয়া ডেটা ও যাচাইকৃত ক্রেতা নেটওয়ার্ক যুক্ত হবে।</p><p class="en" style="margin-top:7px;font-size:13px;opacity:.85">Prices, forecasts and buyer listings shown here are sample data, not live market prices. The production version will use official market-price data, weather APIs and a verified buyer network. No SMS is actually sent from this demo.</p>',
+  today:"আজ", todaySell:"আজই", week:"সপ্তাহ", best:"সেরা", perMaund:"প্রতি মণ", perKg:"/কেজি",
+  maund:"মণ", kg:"কেজি", districtWord:"জেলা", harvest:"ফসল তোলা", qtyWord:"পরিমাণ",
+  sampleNote:"নমুনা ডেটা", verified:"যাচাইকৃত", kmAway:"কিমি দূরে", deals:"টি সফল লেনদেন",
+  collect:"গ্রাম থেকে সংগ্রহ", call:"কল করুন", smsSend:"SMS পাঠান",
+  offerPer:'প্রতি মণ অফার<br><span class="en">offer / maund</span>',
+  chartTitle:"দাম (৳ / মণ)", chartAria:"৪ সপ্তাহের দামের পূর্বাভাস গ্রাফ"
+},
+en:{
+  brand:"কৃষিবন্ধু", eyebrow:"For farmers · In Bangla & English",
+  heroTitle:'Know the <span class="hl">fair price</span> for your crop,<br>sell in the right week',
+  heroText:"No middlemen — a 2–4 week price forecast, the best time to sell, and direct contact with verified buyers near you. In Bangla, by voice and SMS too.",
+  heroSub:"AI-powered crop price prediction &amp; direct market linkage for small farmers in Bangladesh.",
+  stat1n:"45%", stat1:"of the workforce is in agriculture",
+  stat2n:"+10–15%", stat2:"target income gain per crop",
+  stat3n:"64 districts", stat3:"nationwide scale-up plan",
+  badge:"Adaptics Hackathon · Top 30 Finalist",
+  fcTitle:"Price Forecast", fcTitleEn:"",
+  fcSub:"Pick your crop and district — we predict the best week to sell.",
+  lblCrop:"1. Choose crop", lblDistrict:"2. District", lblDate:"3. Harvest date",
+  lblQty:"4. Quantity (maund)", unitNote:"1 maund = 40 kg",
+  lblPhone:"Mobile number (for SMS alerts)",
+  phoneNote:"Optional — demo only, nothing is sent",
+  predictBtn:"Show Price Forecast",
+  voiceBtn:'Speak — e.g. “Potato, Rangpur” <span style="font-size:12.5px">/ Voice input (Bangla)</span>',
+  listening:"Listening… say the crop and district name",
+  resTitle:"Your Forecast", resTitleEn:"",
+  kTodayLbl:"Today's price", kTodayEn:"",
+  kBestLbl:"Best week to sell", kBestEn:"",
+  kGainLbl:"Expected gain", kGainEn:"", kGainNote:"vs selling today",
+  kTotalLbl:"Total expected income", kTotalEn:"",
+  legendFc:"Forecast price", legendBand:"Confidence range", legendBest:"Best week",
+  thWeek:"Week", thDate:"Date", thPrice:"Forecast price/maund", thRange:"Range", thVs:"vs today",
+  buyTitle:"Verified Buyers Near You", buyTitleEn:"",
+  calcTitle:"Cost vs Income Calculator", calcTitleEn:"",
+  calcSub:"Enter your costs — see your profit instantly.",
+  cSeed:"Seed / seedlings (৳)", cFert:"Fertilizer & pesticide (৳)", cLabour:"Labour cost (৳)",
+  cTransport:"Transport (৳)", cQty:"Crop quantity (maund)", cPrice:"Selling price/maund (৳)",
+  oCostLbl:"Total cost", oIncomeLbl:"Total income", oProfitLbl:"Profit / Loss",
+  oRoiLbl:"Return on cost",
+  smsTitle:"SMS Alerts", smsTitleEn:"No Smartphone Needed",
+  smsSub:"Works on any basic phone, in Bangla — no smartphone or internet needed.",
+  smsHead:"KrishiBondhu",
+  howTitle:"How It Works", howTitleEn:"",
+  howSub:"Four simple steps, decided right in the field.",
+  n1:"1", n2:"2", n3:"3", n4:"4",
+  step1t:"Choose crop & district", step1:"By voice, text or SMS — whichever is easiest.",
+  step2t:"AI price forecast", step2:"A 2–4 week forecast from market prices, season, weather and supply.",
+  step3t:"Know the best week", step3:"The week with the highest expected gain — with a confidence range.",
+  step4t:"Sell directly to buyers", step4:"Verified wholesalers, cold storage and cooperatives nearby — deal by phone, collection from your village, cash payment.",
+  safety:"<b>Safety:</b> a forecast is never a single price — a confidence range is always shown. If cash is urgently needed, a “sell now” option remains. Buyer verification, ratings and cooperative mediation prevent fraud.",
+  footBrand:"KrishiBondhu",
+  footTag:"Fair price information, at the right time, in the farmer's own language — the cheapest way to raise rural incomes.",
+  footPart:'<b style="color:#f4f1e6">Participant:</b> Mahfuzur Rahman Mim<br>BSc in Computer Science &amp; Engineering (final year)<br>University of Liberal Arts Bangladesh (ULAB)<br>Adaptics – Open Innovation Hackathon · Top 30 Finalist<br>Domains: Agricultural Supply Chain Management + AI in Rural Development &amp; Economic Empowerment',
+  demoTitle:"Demo Note",
+  disclaimer:'<p><b style="color:#f4f1e6">Demo prototype with sample market data for hackathon evaluation.</b></p><p style="margin-top:7px">Prices, forecasts and buyer listings shown here are sample data, not live market prices. The production version will use official market-price data (Department of Agricultural Marketing), weather APIs and a verified buyer network. No SMS is actually sent from this demo.</p>',
+  today:"Today", todaySell:"Today", week:"Week", best:"Best", perMaund:"per maund", perKg:"/kg",
+  maund:"maund", kg:"kg", districtWord:"district", harvest:"Harvest", qtyWord:"Quantity",
+  sampleNote:"sample data", verified:"Verified", kmAway:"km away", deals:"successful deals",
+  collect:"Village collection", call:"Call", smsSend:"Send SMS",
+  offerPer:"offer / maund",
+  chartTitle:"Price (৳ / maund)", chartAria:"4-week price forecast chart"
+}};
+const t = k => T[lang][k] ?? k;
+
+const BN_DIGITS = ["০","১","২","৩","৪","৫","৬","৭","৮","৯"];
+const num = n => lang === "bn" ? String(n).replace(/\d/g, d => BN_DIGITS[+d]) : String(n);
+const fmtTk = n => "৳" + num(Math.round(n).toLocaleString("en-IN"));
+const fmtPct = p => (p >= 0 ? "+" : "−") + num(Math.abs(p).toFixed(1)) + "%";
+const dateFmt = (d, opts) => d.toLocaleDateString(lang === "bn" ? "bn-BD" : "en-GB", opts);
+
+/* deterministic pseudo-random from a string seed (stable demo model) */
 function hashSeed(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0)/4294967295}
-function seededNoise(seedStr){ // -1..1, deterministic
+function seededNoise(seedStr){
   const a = hashSeed(seedStr), b = hashSeed(seedStr+"#2");
   return (a + b - 1);
 }
 
-/* ================= Forecast model =================
+/* ================= Forecast model (prototype, sample data) =================
    price(week) = base × districtMult × seasonality(weekOfYear)
                × (1 + trend)^week × (1 + vol × noise)
    confidence band widens with forecast horizon.               */
@@ -418,20 +611,20 @@ function forecast(crop, district, startDate){
     const trendF = Math.pow(1 + crop.trend, w);
     const noise = seededNoise(crop.id + "|" + district.id + "|" + date.toISOString().slice(0,10));
     const price = crop.base * district.mult * seasonal * trendF * (1 + crop.vol * 0.55 * noise);
-    const band = 0.03 + w * 0.022; // ±3% today → ±11.8% in week 4
+    const band = 0.03 + w * 0.022;
     out.push({week:w, date, price, low:price*(1-band), high:price*(1+band)});
   }
   return out;
 }
 
 /* ================= State & UI build ================= */
-let selectedCrop = CROPS[1]; // আলু default — classic storage/price-rise story
+let selectedCrop = CROPS[1];
 const $ = id => document.getElementById(id);
 
 function buildCrops(){
   $("cropGrid").innerHTML = CROPS.map(c =>
     `<button type="button" class="crop-btn${c.id===selectedCrop.id?" active":""}" data-crop="${c.id}" aria-pressed="${c.id===selectedCrop.id}">
-       <span class="emo">${c.emo}</span><span class="bn">${c.bn}</span><span class="en">${c.en}</span>
+       <span class="emo">${icon(c.icon)}</span><span class="bn">${lang==="bn"?c.bn:c.en}</span><span class="en">${lang==="bn"?c.en:c.bn}</span>
      </button>`).join("");
   document.querySelectorAll(".crop-btn").forEach(btn =>
     btn.addEventListener("click", () => {
@@ -440,17 +633,18 @@ function buildCrops(){
     }));
 }
 function buildDistricts(){
+  const cur = $("district").value || "rangpur";
   $("district").innerHTML = DISTRICTS.map(d =>
-    `<option value="${d.id}">${d.bn} (${d.en})</option>`).join("");
-  $("district").value = "rangpur";
+    `<option value="${d.id}">${lang==="bn" ? d.bn+" ("+d.en+")" : d.en}</option>`).join("");
+  $("district").value = DISTRICTS.some(d => d.id === cur) ? cur : "rangpur";
 }
 function toast(msg){
-  const t = $("toast"); t.textContent = msg; t.classList.add("show");
-  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 3400);
+  const el = $("toast"); el.textContent = msg; el.classList.add("show");
+  clearTimeout(el._h); el._h = setTimeout(() => el.classList.remove("show"), 3400);
 }
 function updateKg(){
   const q = parseFloat($("quantity").value) || 0;
-  $("kgNote").textContent = "= " + bnNum((q*40).toLocaleString("en-IN")) + " কেজি";
+  $("kgNote").textContent = "= " + num((q*40).toLocaleString("en-IN")) + " " + t("kg");
 }
 
 /* ================= Chart (inline SVG, no CDN) ================= */
@@ -468,72 +662,79 @@ function drawChart(points, bestWeek){
   let grid = "";
   for(let g = 0; g <= 4; g++){
     const v = min + (max - min) * g / 4, gy = y(v);
-    grid += `<line x1="${padL}" y1="${gy}" x2="${W-padR}" y2="${gy}" stroke="#dce8d5" stroke-width="1"/>
-             <text x="${padL-9}" y="${gy+4}" text-anchor="end" font-size="12.5" fill="#5b6b5e">${bnNum(Math.round(v).toLocaleString("en-IN"))}</text>`;
+    grid += `<line x1="${padL}" y1="${gy}" x2="${W-padR}" y2="${gy}" stroke="#e7e0cc" stroke-width="1"/>
+             <text x="${padL-9}" y="${gy+4}" text-anchor="end" font-size="12.5" fill="#5f6f62">${num(Math.round(v).toLocaleString("en-IN"))}</text>`;
   }
-  const weekLabel = w => w === 0 ? "আজ" : "সপ্তাহ " + bnNum(w);
+  const weekLabel = w => w === 0 ? t("today") : t("week") + " " + num(w);
   const dots = points.map(p => {
     const isBest = p.week === bestWeek;
     return `<circle cx="${x(p.week)}" cy="${y(p.price)}" r="${isBest?8:5.5}"
-              fill="${isBest?"#f59e0b":"#15803d"}" stroke="#fff" stroke-width="2.5"/>
+              fill="${isBest?"#c98a1b":"#176b3c"}" stroke="#fff" stroke-width="2.5"/>
             <text x="${x(p.week)}" y="${y(p.price)-15}" text-anchor="middle" font-size="14.5"
-              font-weight="800" fill="${isBest?"#b45309":"#14532d"}">${fmtTk(p.price)}</text>
-            <text x="${x(p.week)}" y="${H-24}" text-anchor="middle" font-size="13.5" fill="#334155" font-weight="600">${weekLabel(p.week)}</text>
-            <text x="${x(p.week)}" y="${H-7}" text-anchor="middle" font-size="11.5" fill="#84947f">${bnNum(p.date.getDate())}/${bnNum(p.date.getMonth()+1)}</text>`;
+              font-weight="800" fill="${isBest?"#8a5f0e":"#0c3b24"}">${fmtTk(p.price)}</text>
+            <text x="${x(p.week)}" y="${H-24}" text-anchor="middle" font-size="13.5" fill="#33413a" font-weight="600">${weekLabel(p.week)}</text>
+            <text x="${x(p.week)}" y="${H-7}" text-anchor="middle" font-size="11.5" fill="#84947f">${num(p.date.getDate())}/${num(p.date.getMonth()+1)}</text>`;
   }).join("");
   $("chart").innerHTML =
-    `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="৪ সপ্তাহের দামের পূর্বাভাস গ্রাফ">
+    `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${t("chartAria")}">
        ${grid}
-       <path d="${bandPath}" fill="rgba(22,163,74,.18)"/>
-       <path d="${line}" fill="none" stroke="#15803d" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+       <path d="${bandPath}" fill="rgba(23,107,60,.16)"/>
+       <path d="${line}" fill="none" stroke="#176b3c" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
        ${dots}
-       <text x="${padL}" y="20" font-size="13" fill="#5b6b5e" font-weight="700">দাম (৳ / মণ) · Price per maund</text>
+       <text x="${padL}" y="20" font-size="13" fill="#5f6f62" font-weight="700">${t("chartTitle")}</text>
      </svg>`;
 }
 
-/* ================= Buyers ================= */
+/* ================= Buyers (sample listings) ================= */
 function renderBuyers(district, crop, refPrice){
   const buyers = BUYER_TEMPLATES.map((b, i) => {
     const jitter = seededNoise(district.id + "|buyer|" + i) * 0.012;
     return {...b, offer: refPrice * (1 + b.premium + jitter),
             dist: Math.max(0.8, b.dist + seededNoise(district.id+"|d|"+i) * 1.6)};
   }).sort((a,b) => b.offer - a.offer);
-  $("buyerSub").innerHTML =
-    `${district.bn} জেলায় ${crop.bn}-এর জন্য যাচাইকৃত ক্রেতা — দাম স্বচ্ছ, টাকা সংগ্রহের সময় নগদে।<br>` +
-    `<span class="en">Verified ${crop.en} buyers in ${district.en} — transparent prices, cash on collection.</span>`;
+  $("buyerSub").innerHTML = lang === "bn"
+    ? `${district.bn} জেলায় ${crop.bn}-এর জন্য যাচাইকৃত ক্রেতা (নমুনা তালিকা) — দাম স্বচ্ছ, টাকা সংগ্রহের সময় নগদে।<br><span class="en">Verified ${crop.en} buyers in ${district.en} (sample listings) — transparent prices, cash on collection.</span>`
+    : `Verified ${crop.en} buyers in ${district.en} (sample listings) — transparent prices, cash on collection.`;
   $("buyerList").innerHTML = buyers.map(b => `
     <div class="buyer">
-      <div class="avatar">${b.emo}</div>
+      <div class="avatar">${icon(b.icon)}</div>
       <div class="b-main">
-        <div class="b-name">${b.name} <span class="verified">✔ যাচাইকৃত</span></div>
-        <div class="b-meta">${b.type} · <span class="en">${b.en}</span> · 📍 ${bnNum(b.dist.toFixed(1))} কিমি দূরে</div>
-        <div class="b-meta">⭐ ${bnNum(b.rating.toFixed(1))} · ${bnNum(b.deals)}টি সফল লেনদেন · গ্রাম থেকে সংগ্রহ 🚚</div>
+        <div class="b-name">${lang==="bn"?b.name:b.nameEn} <span class="verified">${icon("check")} ${t("verified")}</span></div>
+        <div class="b-meta"><span>${lang==="bn"?b.type:b.typeEn}</span>·<span>${icon("pin")} ${num(b.dist.toFixed(1))} ${t("kmAway")}</span></div>
+        <div class="b-meta"><span>${icon("star","star")} ${num(b.rating.toFixed(1))}</span>·<span>${num(b.deals)} ${t("deals")}</span>·<span>${icon("truck")} ${t("collect")}</span></div>
         <div class="b-actions">
-          <button class="btn btn-call" data-act="call" data-name="${b.name}">📞 কল করুন</button>
-          <button class="btn btn-sms" data-act="sms" data-name="${b.name}">💬 SMS পাঠান</button>
+          <button class="btn btn-call" data-act="call" data-name="${lang==="bn"?b.name:b.nameEn}">${icon("phone")} ${t("call")}</button>
+          <button class="btn btn-sms" data-act="sms" data-name="${lang==="bn"?b.name:b.nameEn}">${icon("message")} ${t("smsSend")}</button>
         </div>
       </div>
-      <div class="b-price"><b>${fmtTk(b.offer)}</b><span>প্রতি মণ অফার<br><span class="en">offer / maund</span></span></div>
+      <div class="b-price"><b>${fmtTk(b.offer)}</b><span>${t("offerPer")}</span></div>
     </div>`).join("");
   document.querySelectorAll("#buyerList .btn").forEach(btn =>
     btn.addEventListener("click", () =>
       toast(btn.dataset.act === "call"
-        ? `📞 ডেমো: ${btn.dataset.name}-কে কল করা হচ্ছে… (আসল সংস্করণে সরাসরি কল যাবে)`
-        : `💬 ডেমো: ${btn.dataset.name}-কে SMS পাঠানো হয়েছে (নমুনা)`)));
+        ? (lang==="bn" ? `ডেমো: ${btn.dataset.name}-কে কল করা হচ্ছে… (আসল সংস্করণে সরাসরি কল যাবে)`
+                       : `Demo: calling ${btn.dataset.name}… (the production version will place a real call)`)
+        : (lang==="bn" ? `ডেমো: ${btn.dataset.name}-কে SMS পাঠানো হয়েছে (নমুনা — আসল SMS যায়নি)`
+                       : `Demo: SMS sent to ${btn.dataset.name} (sample — no real SMS was sent)`))));
   return buyers;
 }
 
-/* ================= SMS demo ================= */
-function renderSms(crop, district, todayPrice, best, gainPct){
-  const bestDate = best.date.toLocaleDateString("bn-BD", {day:"numeric", month:"long"});
-  const msgs = [
+/* ================= SMS demo preview (no real SMS is sent) ================= */
+function renderSms(crop, district, todayPrice, best, gainPct, maxOffer){
+  const bestDate = dateFmt(best.date, {day:"numeric", month:"long"});
+  const msgs = lang === "bn" ? [
     `আসসালামু আলাইকুম! <b>কৃষিবন্ধু</b> থেকে জানানো হচ্ছে — ${district.bn} জেলায় আজ <b>${crop.bn}</b>-এর দাম <b>${fmtTk(todayPrice)}/মণ</b>।`,
-    `📈 পূর্বাভাস: <b>${bestDate}</b>-এর দিকে দাম বেড়ে প্রায় <b>${fmtTk(best.price)}/মণ</b> হতে পারে (${fmtPct(gainPct)})। সম্ভব হলে তখন বিক্রি করুন।`,
-    `🤝 আপনার কাছের যাচাইকৃত ক্রেতা <b>${fmtTk(best.price*1.04)}/মণ</b> পর্যন্ত অফার দিচ্ছেন, গ্রাম থেকে সংগ্রহসহ। বিস্তারিত জানতে <b>1</b> লিখে SMS করুন অথবা মিসড কল দিন <b>16XXX</b> নম্বরে।`,
-    `⚠️ সতর্কতা: আগামী সপ্তাহে বৃষ্টির সম্ভাবনা আছে — ফসল শুকনো জায়গায় সংরক্ষণ করুন। — কৃষিবন্ধু`
+    `${icon("chart")} পূর্বাভাস: <b>${bestDate}</b>-এর দিকে দাম বেড়ে প্রায় <b>${fmtTk(best.price)}/মণ</b> হতে পারে (${fmtPct(gainPct)})। সম্ভব হলে তখন বিক্রি করুন।`,
+    `${icon("users")} আপনার কাছের যাচাইকৃত ক্রেতা <b>${fmtTk(maxOffer)}/মণ</b> পর্যন্ত অফার দিচ্ছেন, গ্রাম থেকে সংগ্রহসহ। বিস্তারিত জানতে <b>1</b> লিখে SMS করুন অথবা মিসড কল দিন <b>16XXX</b> নম্বরে।`,
+    `${icon("alert")} সতর্কতা: আগামী সপ্তাহে বৃষ্টির সম্ভাবনা আছে — ফসল শুকনো জায়গায় সংরক্ষণ করুন। — কৃষিবন্ধু`
+  ] : [
+    `Assalamu alaikum! From <b>KrishiBondhu</b> — today's <b>${crop.en}</b> price in ${district.en} is <b>${fmtTk(todayPrice)}/maund</b>.`,
+    `${icon("chart")} Forecast: by <b>${bestDate}</b> the price may rise to about <b>${fmtTk(best.price)}/maund</b> (${fmtPct(gainPct)}). Sell then if you can.`,
+    `${icon("users")} A verified buyer near you is offering up to <b>${fmtTk(maxOffer)}/maund</b>, with village collection. Reply <b>1</b> by SMS or give a missed call to <b>16XXX</b> for details.`,
+    `${icon("alert")} Warning: rain is likely next week — store your crop in a dry place. — KrishiBondhu`
   ];
   $("smsList").innerHTML = msgs.map((m,i) =>
-    `<div class="bubble">${m}<span class="t">${bnNum(9+i)}:${bnNum(i*7%60).padStart(2,"০")} AM</span></div>`).join("");
+    `<div class="bubble">${m}<span class="t">${num(9+i)}:${num(String(i*7%60).padStart(2,"0"))} AM</span></div>`).join("");
 }
 
 /* ================= Calculator ================= */
@@ -561,26 +762,27 @@ function predict(scroll){
   const today = pts[0];
   const best = pts.reduce((a,b) => b.price > a.price ? b : a, pts[0]);
   const gainPct = (best.price - today.price) / today.price * 100;
-  const weekBn = w => w === 0 ? "আজই" : "সপ্তাহ " + bnNum(w);
-  const dateBn = d => d.toLocaleDateString("bn-BD", {day:"numeric", month:"long", year:"numeric"});
+  const weekLbl = w => w === 0 ? t("todaySell") : t("week") + " " + num(w);
+  const dateLbl = d => dateFmt(d, {day:"numeric", month:"long", year:"numeric"});
 
-  $("resultSub").innerHTML =
-    `${selectedCrop.emo} <b>${selectedCrop.bn}</b> · 📍 ${district.bn} জেলা · ফসল তোলা: ${dateBn(start)} · পরিমাণ: ${bnNum(qty)} মণ (${bnNum((qty*40).toLocaleString("en-IN"))} কেজি)<br>` +
-    `<span class="en">${selectedCrop.en} in ${district.en} — 4-week AI price forecast (sample data)</span>`;
+  $("resultSub").innerHTML = lang === "bn"
+    ? `${icon(selectedCrop.icon)} <b>${selectedCrop.bn}</b> · ${icon("pin")} ${district.bn} জেলা · ফসল তোলা: ${dateLbl(start)} · পরিমাণ: ${num(qty)} মণ (${num((qty*40).toLocaleString("en-IN"))} কেজি)<br><span class="en">${selectedCrop.en} in ${district.en} — 4-week price forecast (sample data)</span>`
+    : `${icon(selectedCrop.icon)} <b>${selectedCrop.en}</b> · ${icon("pin")} ${district.en} district · Harvest: ${dateLbl(start)} · Quantity: ${num(qty)} maund (${num((qty*40).toLocaleString("en-IN"))} kg) — 4-week price forecast (sample data)`;
   $("kToday").textContent = fmtTk(today.price);
-  $("kTodayNote").textContent = "প্রতি মণ · " + fmtTk(today.price/40) + "/কেজি";
-  $("kBest").textContent = weekBn(best.week);
-  $("kBestNote").textContent = dateBn(best.date) + " · " + fmtTk(best.price) + "/মণ";
+  $("kTodayNote").textContent = t("perMaund") + " · " + fmtTk(today.price/40) + t("perKg");
+  $("kBest").textContent = weekLbl(best.week);
+  $("kBestNote").textContent = dateLbl(best.date) + " · " + fmtTk(best.price) + "/" + t("maund");
   $("kGain").textContent = fmtPct(gainPct);
   $("kTotal").textContent = fmtTk(best.price * qty);
-  $("kTotalNote").textContent = bnNum(qty) + " মণ × " + fmtTk(best.price) +
-    " (আজ বিক্রিতে " + fmtTk(today.price * qty) + ")";
+  $("kTotalNote").textContent = num(qty) + " " + t("maund") + " × " + fmtTk(best.price) +
+    (lang==="bn" ? " (আজ বিক্রিতে " + fmtTk(today.price * qty) + ")"
+                 : " (selling today: " + fmtTk(today.price * qty) + ")");
 
   drawChart(pts, best.week);
   $("forecastTable").innerHTML = pts.map(p => `
     <tr class="${p.week===best.week?"best-row":""}">
-      <td>${p.week===0?"আজ":"সপ্তাহ "+bnNum(p.week)}${p.week===best.week?'<span class="pill">সেরা ⭐</span>':""}</td>
-      <td>${dateBn(p.date)}</td>
+      <td>${p.week===0?t("today"):t("week")+" "+num(p.week)}${p.week===best.week?`<span class="pill">${t("best")} ${icon("star")}</span>`:""}</td>
+      <td>${dateLbl(p.date)}</td>
       <td><b>${fmtTk(p.price)}</b></td>
       <td>${fmtTk(p.low)} – ${fmtTk(p.high)}</td>
       <td>${p.week===0?"—":fmtPct((p.price-today.price)/today.price*100)}</td>
@@ -588,15 +790,20 @@ function predict(scroll){
 
   const extra = (best.price - today.price) * qty;
   $("advice").innerHTML = best.week === 0
-    ? `💡 <b>পরামর্শ:</b> আগামী ৪ সপ্তাহে দাম বাড়ার সম্ভাবনা কম — <b>আজই বিক্রি করা</b> ভালো। নিচের যাচাইকৃত ক্রেতাদের মধ্যে সর্বোচ্চ অফারটি বেছে নিন।`
-    : `💡 <b>পরামর্শ:</b> সম্ভব হলে <b>${weekBn(best.week)} (${dateBn(best.date)})</b> পর্যন্ত অপেক্ষা করুন — ${bnNum(qty)} মণে প্রায় <b>${fmtTk(extra)}</b> বেশি পেতে পারেন। ফসল শুকনো জায়গায় সংরক্ষণ করুন, আর জরুরি টাকার দরকার হলে আংশিক বিক্রি করে বাকিটা রেখে দিন।`;
+    ? (lang==="bn"
+      ? `${icon("bulb")} <b>পরামর্শ:</b> আগামী ৪ সপ্তাহে দাম বাড়ার সম্ভাবনা কম — <b>আজই বিক্রি করা</b> ভালো। নিচের যাচাইকৃত ক্রেতাদের মধ্যে সর্বোচ্চ অফারটি বেছে নিন।`
+      : `${icon("bulb")} <b>Advice:</b> prices are unlikely to rise over the next 4 weeks — <b>selling today</b> is better. Choose the highest offer among the verified buyers below.`)
+    : (lang==="bn"
+      ? `${icon("bulb")} <b>পরামর্শ:</b> সম্ভব হলে <b>${weekLbl(best.week)} (${dateLbl(best.date)})</b> পর্যন্ত অপেক্ষা করুন — ${num(qty)} মণে প্রায় <b>${fmtTk(extra)}</b> বেশি পেতে পারেন। ফসল শুকনো জায়গায় সংরক্ষণ করুন, আর জরুরি টাকার দরকার হলে আংশিক বিক্রি করে বাকিটা রেখে দিন।`
+      : `${icon("bulb")} <b>Advice:</b> if you can, wait until <b>${weekLbl(best.week)} (${dateLbl(best.date)})</b> — on ${num(qty)} maund you may earn about <b>${fmtTk(extra)}</b> more. Store the crop in a dry place, and if you need cash urgently, sell part now and keep the rest.`);
 
-  renderBuyers(district, selectedCrop, best.price);
-  renderSms(selectedCrop, district, today.price, best, gainPct);
+  const buyers = renderBuyers(district, selectedCrop, best.price);
+  const maxOffer = Math.max(...buyers.map(b => b.offer));
+  renderSms(selectedCrop, district, today.price, best, gainPct, maxOffer);
 
-  /* sync calculator with forecast */
+  /* sync calculator with forecast — exact best price so totals match */
   $("cQty").value = qty;
-  $("cPrice").value = Math.round(best.price);
+  $("cPrice").value = best.price.toFixed(2);
   calc();
 
   const res = $("results");
@@ -605,41 +812,64 @@ function predict(scroll){
 }
 
 /* ================= Voice input (Bangla, progressive enhancement) ================= */
+function voiceBtnLabel(){
+  $("voiceBtn").innerHTML = icon("mic") + " " + t("voiceBtn");
+}
 function voice(){
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if(!SR){ toast("🎙️ এই ব্রাউজারে ভয়েস সাপোর্ট নেই — ডেমো: “আলু, রংপুর” ধরে নেওয়া হলো"); return; }
+  if(!SR){ toast(lang==="bn" ? "এই ব্রাউজারে ভয়েস সাপোর্ট নেই — ডেমো: “আলু, রংপুর” ধরে নেওয়া হলো"
+                             : "Voice is not supported in this browser — demo assumes “Potato, Rangpur”"); return; }
   const btn = $("voiceBtn");
   const rec = new SR(); rec.lang = "bn-BD"; rec.interimResults = false;
-  btn.classList.add("listening"); btn.textContent = "🔴 শুনছি… ফসল ও জেলার নাম বলুন";
+  btn.classList.add("listening");
+  btn.innerHTML = '<span class="rec-dot"></span> ' + t("listening");
   rec.onresult = e => {
     const text = e.results[0][0].transcript;
     const crop = CROPS.find(c => text.includes(c.bn));
     const dist = DISTRICTS.find(d => text.includes(d.bn));
     if(crop){ selectedCrop = crop; buildCrops(); }
     if(dist) $("district").value = dist.id;
-    toast("🎙️ শুনেছি: “" + text + "”");
+    toast((lang==="bn" ? "শুনেছি: “" : "Heard: “") + text + "”");
     predict(true);
   };
-  rec.onerror = () => toast("🎙️ ভয়েস শোনা যায়নি — আবার চেষ্টা করুন বা হাতে বেছে নিন");
-  rec.onend = () => { btn.classList.remove("listening");
-    btn.innerHTML = "🎙️ ভয়েসে বলুন — যেমন: “আলু, রংপুর” <span class=\"en\" style=\"font-size:12.5px\">/ Voice input (Bangla)</span>"; };
+  rec.onerror = () => toast(lang==="bn" ? "ভয়েস শোনা যায়নি — আবার চেষ্টা করুন বা হাতে বেছে নিন"
+                                       : "Could not hear you — try again or pick manually");
+  rec.onend = () => { btn.classList.remove("listening"); voiceBtnLabel(); };
   try{ rec.start(); }catch(e){ rec.onend(); }
 }
 
+/* ================= Language toggle ================= */
+function applyLang(){
+  document.documentElement.lang = lang;
+  $("langBn").classList.toggle("active", lang === "bn");
+  $("langEn").classList.toggle("active", lang === "en");
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.innerHTML = t(el.dataset.i18n); });
+  $("badge").innerHTML = icon("trophy") + " " + t("badge");
+  $("predictBtn").innerHTML = icon("chart") + " " + t("predictBtn");
+  voiceBtnLabel();
+  $("safetyBox").innerHTML = icon("shield") + " " + t("safety");
+  buildCrops();
+  buildDistricts();
+  updateKg();
+  predict(false);
+}
+
 /* ================= Init ================= */
-buildCrops();
-buildDistricts();
+$("logoIcon").innerHTML = icon("sprout");
+document.querySelectorAll("[data-icon]").forEach(el => { el.innerHTML = icon(el.dataset.icon); });
 (function initDate(){
-  const t = new Date();
-  $("harvestDate").value = t.toISOString().slice(0,10);
+  const d = new Date();
+  $("harvestDate").value = d.getFullYear() + "-" +
+    String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
 })();
-updateKg();
 $("quantity").addEventListener("input", updateKg);
 $("predictBtn").addEventListener("click", () => predict(true));
 $("voiceBtn").addEventListener("click", voice);
+$("langBn").addEventListener("click", () => { if(lang !== "bn"){ lang = "bn"; applyLang(); } });
+$("langEn").addEventListener("click", () => { if(lang !== "en"){ lang = "en"; applyLang(); } });
 ["cSeed","cFert","cLabour","cTransport","cQty","cPrice"].forEach(id =>
   $(id).addEventListener("input", calc));
-predict(false); /* show a live forecast + buyers + SMS on first load */
+applyLang(); /* default Bangla; shows live forecast + buyers + SMS on first load */
 </script>
 </body>
 </html>
